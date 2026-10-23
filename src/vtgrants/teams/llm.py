@@ -26,7 +26,8 @@ T = TypeVar("T", bound=BaseModel)
 # Role -> family slot. Pairs that must differ: (drafter, critic), (writer, support_judge),
 # (extractor_a, extractor_b). The coverage judge sits on A so the B-family critic can attack it.
 ROLE_SLOT = {"extractor_a": "A", "extractor_b": "B", "rewriter": "A", "coverage_judge": "A",
-             "drafter": "A", "critic": "B", "writer": "A", "support_judge": "B", "chat": "A"}
+             "drafter": "A", "critic": "B", "writer": "A", "support_judge": "B", "chat": "A",
+             "reranker": "A"}  # reranker: the single-PI match ranking (rerank.py), outside team builds
 MUST_DIFFER = [("drafter", "critic"), ("writer", "support_judge"), ("extractor_a", "extractor_b")]
 
 UNTRUSTED_PREAMBLE = (

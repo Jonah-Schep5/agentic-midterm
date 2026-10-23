@@ -1,11 +1,13 @@
 """Rerank the top retrieved faculty for one opportunity.
 
-LLM mode (Anthropic API, structured output) reads the solicitation plus each candidate's
-evidence and returns fit score, a 2-3 sentence rationale, and citations. Citations are
-validated against the evidence IDs we supplied; anything else is dropped and flagged, so
-the model can never introduce evidence that is not in the database.
+LLM mode reads the solicitation plus each candidate's evidence and returns a fit score, a 2-3
+sentence rationale, and citations. It runs on the ARC-hosted model the team builder uses
+(`arc_rerank`, role "reranker" on family A, JSON validated against `RerankOutput`). The older
+Anthropic path (`llm_rerank`) is kept only as an explicit opt-in (`--rerank claude`).
+Either way, citations are validated against the evidence IDs we supplied; anything else is
+dropped and flagged, so the model can never introduce evidence that is not in the database.
 
-Heuristic mode (no API key) produces an extractive rationale from the same evidence.
+Heuristic mode (no LLM configured) produces an extractive rationale from the same evidence.
 """
 from __future__ import annotations
 
@@ -66,8 +68,14 @@ Rules:
 - fit_score: 80-100 strong direct match; 50-79 related/adjacent; below 50 weak.
 - Return one judgement per candidate, using the candidate's faculty_id."""
 
+RERANK_VERSION = "rerank-v1"
+# the ARC models are not schema-constrained, so the reply shape is spelled out
+ARC_FORMAT = ('Return {"judgements": [{"faculty_id": str, "fit_score": int 0-100, "rationale": str, '
+              '"citations": [evidence id, ...]}]}.')
 
-def _format(opp: dict, cands: list[Candidate], flags: list[str]) -> str:
+
+def _format(opp: dict, cands: list[Candidate], flags: list[str], wrap=None) -> str:
+    """The user prompt. `wrap(id, text)` marks evidence as untrusted data (the ARC path)."""
     parts = [f"SOLICITATION: {opp['title']}\nAgency: {opp.get('agency')}  Program: {opp.get('program') or ''}",
              f"Description:\n{(opp.get('description') or '')[:6000]}"]
     if opp.get("eligibility_text"):
@@ -76,13 +84,39 @@ def _format(opp: dict, cands: list[Candidate], flags: list[str]) -> str:
         parts.append("Notes: " + "; ".join(flags))
     parts.append("\nCANDIDATES:")
     for c in cands:
-        ev = "\n".join(f"  [{e.item_id}] ({e.kind}, {e.year}) {e.title} :: {e.text[:500]}" for e in c.evidence)
+        ev = "\n".join(f"  [{e.item_id}] ({e.kind}, {e.year}) " + (wrap(e.item_id, f"{e.title} :: {e.text[:500]}")
+                       if wrap else f"{e.title} :: {e.text[:500]}") for e in c.evidence)
         parts.append(f"faculty_id={c.faculty_id} | {c.name} | {c.rank}, {c.department}"
                      + (f" | honors: {', '.join(c.honors[:3])}" if c.honors else "") + f"\n{ev}")
     return "\n\n".join(parts)
 
 
-def llm_available() -> bool:
+def arc_available() -> bool:
+    """True when the ARC endpoint and models are configured (the same check the team builder uses)."""
+    from .teams.settings import get_team_settings
+    return not get_team_settings().llm_problems()
+
+
+def arc_model() -> str:
+    from .teams.llm import ROLE_SLOT
+    from .teams.settings import get_team_settings
+    ts = get_team_settings()
+    return (ts.model_a if ROLE_SLOT["reranker"] == "A" else ts.model_b).model
+
+
+def arc_rerank(opp: dict, cands: list[Candidate], flags: list[str], llm=None) -> list[Candidate]:
+    """Rerank on ARC through the team builder's client, which budgets, logs and validates the call."""
+    from .teams.llm import LLM, BuildBudget, untrusted
+    from .teams.settings import get_team_settings
+    if llm is None:
+        ts = get_team_settings()
+        llm = LLM(ts, BuildBudget.from_settings(ts))
+    out = llm.json_call("reranker", RERANK_VERSION, f"{SYSTEM}\n{ARC_FORMAT}",
+                        _format(opp, cands, flags, wrap=untrusted), RerankOutput)
+    return _apply(opp, cands, out.judgements)
+
+
+def claude_available() -> bool:
     try:
         import anthropic  # noqa: F401
     except ImportError:
@@ -91,6 +125,7 @@ def llm_available() -> bool:
 
 
 def llm_rerank(opp: dict, cands: list[Candidate], model: str, flags: list[str]) -> list[Candidate]:
+    """Opt-in Anthropic path (`--rerank claude`); the default LLM path is `arc_rerank`."""
     import anthropic
     client = anthropic.Anthropic()
     resp = client.messages.parse(
@@ -101,7 +136,12 @@ def llm_rerank(opp: dict, cands: list[Candidate], model: str, flags: list[str]) 
     )
     if resp.stop_reason == "refusal" or resp.parsed_output is None:
         raise RuntimeError(f"LLM rerank returned no parsed output (stop_reason={resp.stop_reason})")
-    by_id = {j.faculty_id: j for j in resp.parsed_output.judgements}
+    return _apply(opp, cands, resp.parsed_output.judgements)
+
+
+def _apply(opp: dict, cands: list[Candidate], judgements: list[Judgement]) -> list[Candidate]:
+    """Attach the model's judgements, keeping only citations from each candidate's own evidence."""
+    by_id = {j.faculty_id: j for j in judgements}
     for c in cands:
         j = by_id.get(c.faculty_id)
         if j is None:

@@ -14,7 +14,7 @@ honors csv  ─┘        │            USAspending ───┘      (ORCID, n
 Grants.gov ─> opportunities ─> eligibility rules ─────────────────────────────────────┤
                                                                                       v
              embeddings (Qwen3-Embedding-4B @ ARC) ─> recency-weighted profiles ─> hard filters ─> top-N
-             ─> LLM rerank with cited evidence (or heuristic) ─> co-PI suggestions ─> CSV / Streamlit
+             ─> ARC LLM rerank with cited evidence (or heuristic) ─> co-PI suggestions ─> CSV / Streamlit
 ```
 
 ## Grant team builder (`src/vtgrants/teams/`)
@@ -205,7 +205,8 @@ If `data/vtgrants.sqlite` is only a few hundred bytes, LFS did not download it; 
 | `VTGRANTS_MODEL_B`, `VTGRANTS_MODEL_B_FAMILY` | LLM path | used here: `GLM-5.3` / `glm`; must be a different family from A (R27) |
 | `VTGRANTS_EMBED_MODEL` | retrieval | `arc:Qwen3-Embedding-4B` (the stored vectors were made with it) |
 | `VTGRANTS_CONTACT_EMAIL` | harvesting | sent in the User-Agent to grants.gov, NSF, NIH and OpenAlex |
-| `OPENALEX_API_KEY`, `ELSEVIER_API_KEY`, `ANTHROPIC_API_KEY` | optional | data collectors and the older single-PI rerank only; the team builder does not use them |
+| `OPENALEX_API_KEY`, `ELSEVIER_API_KEY` | optional | data collectors only |
+| `ANTHROPIC_API_KEY` | optional | only for the opt-in `--rerank claude`; the single-PI rerank otherwise uses ARC |
 | `VTGRANTS_TEAM_WEIGHTS`, `VTGRANTS_EVIDENCE_WEIGHT`, `VTGRANTS_SUPPORT_VOTES`, `VTGRANTS_MAX_*`, … | optional | tuning knobs, documented with their defaults in `.env.example` |
 
 The app starts with or without these keys. With the ARC keys left blank, builds use the
@@ -324,9 +325,9 @@ uv sync --all-extras            # extras: embed (sentence-transformers, CPU torc
 #   export UV_PROJECT_ENVIRONMENT=$HOME/.venvs/vtgrants
 ```
 
-`.env` keys: `VTGRANTS_CONTACT_EMAIL`, optional `OPENALEX_API_KEY`, optional `ANTHROPIC_API_KEY`
-(turns on the LLM rerank; without it the heuristic rerank is used), `VTGRANTS_RERANK_MODEL`
-(default `claude-opus-5`), `VTGRANTS_EMBED_MODEL` (default `arc:Qwen3-Embedding-4B`, served by VT ARC at
+`.env` keys: `VTGRANTS_CONTACT_EMAIL`, optional `OPENALEX_API_KEY`, the ARC keys of the team
+builder (`ARC_LLM_BASE_URL`, `ARC_LLM_API_KEY`, `VTGRANTS_MODEL_A[_FAMILY]`, `VTGRANTS_MODEL_B[_FAMILY]`;
+they turn on the LLM rerank, and without them the heuristic rerank is used), `VTGRANTS_EMBED_MODEL` (default `arc:Qwen3-Embedding-4B`, served by VT ARC at
 `{ARC_LLM_BASE_URL}/embeddings`; `ARC_EMBED_BASE_URL` / `ARC_EMBED_API_KEY` override the endpoint and
 key; `BAAI/bge-small-en-v1.5` still works locally with the `embed` extra),
 `VTGRANTS_LEXICAL_MODEL` / `VTGRANTS_LEXICAL_WEIGHT` (default `lsa-256` / 0.3; set the weight to 0
@@ -394,11 +395,15 @@ missing. Grants.gov search results are cached per day.
    `score()` interface.
 5. **Rerank** the top 20 (`rerank.py`):
    - LLM mode sends the solicitation and each candidate's five best evidence items, with IDs, to
-     Claude using structured output (fit 0–100, 2–3-sentence rationale, citations). Any citation
-     not in that candidate's evidence list is dropped and flagged. A high score with no valid
-     citation is capped at 49.
-   - Heuristic mode (no API key) writes an extractive rationale from the same evidence and says
-     so in the text.
+     the ARC model on family A (role `reranker`, thinking off, through the team builder's client,
+     so the call is budgeted, logged and its JSON validated). Evidence is passed as untrusted
+     `<document>` blocks. The model returns a fit score (0–100), a 2–3-sentence rationale and
+     citations. Any citation not in that candidate's evidence list is dropped and flagged, and a
+     high score with no valid citation is capped at 49. A top-20 rerank takes about 50 s.
+   - Heuristic mode (ARC not configured) writes an extractive rationale from the same evidence and
+     says so in the text.
+   - `--rerank claude` still calls the Anthropic API (`ANTHROPIC_API_KEY`, `VTGRANTS_RERANK_MODEL`).
+     It is opt-in only and never used by `auto`.
 6. **Special cases**:
    - NSF CAREER excludes prior CAREER recipients (linked awards plus the honors table).
    - Topic-agnostic calls (CAREER, YIP) and umbrella calls ("… Research Programs", BAAs, NIH
@@ -466,7 +471,7 @@ exponential backoff on 429/5xx and honor `Retry-After`.
   and the collision is flagged (`scopus_id_shared`).
 - The backtest's `abstract` mode is optimistic (the award text was written by the PI); `program`
   mode is the better proxy. See EVAL.md.
-- Rerank without an API key is extractive and does not reason about fit beyond similarity.
+- Rerank without ARC configured is extractive and does not reason about fit beyond similarity.
 
 ## Layout
 

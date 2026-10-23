@@ -86,7 +86,7 @@ class TeamSettings:
     # models' thinking switched off (an order of magnitude faster on ARC). The drafter is among
     # them: with thinking on it could spend its whole output budget reasoning and return nothing.
     no_thinking_roles: frozenset[str] = field(default_factory=lambda: frozenset(
-        r.strip() for r in os.getenv("VTGRANTS_NO_THINKING_ROLES", "coverage_judge,rewriter,writer,drafter").split(",")
+        r.strip() for r in os.getenv("VTGRANTS_NO_THINKING_ROLES", "coverage_judge,rewriter,writer,drafter,reranker").split(",")
         if r.strip()))
     # Roles that keep thinking but with a capped effort ("role:low|medium|high"). GLM honours
     # `reasoning_effort`; uncapped, its critic and support judge spent 10-16k tokens (5-16 min) per

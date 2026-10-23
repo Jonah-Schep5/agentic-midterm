@@ -37,7 +37,7 @@ opp_id = label.split(" | ")[0]
 
 c1, c2, c3 = st.columns(3)
 top = c1.slider("Candidates", 5, 40, 20)
-rerank = c2.selectbox("Rerank", ["auto", "heuristic", "llm", "none"])
+rerank = c2.selectbox("Rerank", ["auto", "heuristic", "llm", "none", "claude"])
 prev = con.execute("SELECT run_id, created_at, method FROM match_run WHERE opp_id=? ORDER BY created_at DESC", (opp_id,)).fetchall()
 use_prev = c3.selectbox("Saved run", ["(run new)"] + [f"{r['run_id']} {r['created_at']} {r['method']}" for r in prev])
 

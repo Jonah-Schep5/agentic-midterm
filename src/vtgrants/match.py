@@ -20,7 +20,8 @@ from .eligibility import faculty_exclusion, opportunity_rules
 from .embed import embed_query, opp_text, research_focus, stored_name
 from .genre import is_edu_solicitation
 from .index import FacultyIndex, HybridIndex
-from .rerank import Candidate, EvidenceItem, heuristic_rerank, llm_available, llm_rerank
+from .rerank import (Candidate, EvidenceItem, arc_available, arc_model, arc_rerank, claude_available,
+                     heuristic_rerank, llm_rerank)
 
 log = logging.getLogger(__name__)
 MULTIDISCIPLINARY = ("interdisciplinary", "multidisciplinary", "convergence", "transdisciplinary", "team science",
@@ -168,20 +169,26 @@ def run_match(con: sqlite3.Connection, s: Settings, grant: str, top_n: int = 20,
         cands.append(Candidate(fid, f["display_name"], f["department"] or "", f["rank"] or "", score,
                                build_evidence(con, idx, fid, q, edu_query=edu), honors.get(fid, [])))
     method = "heuristic"
-    if rerank in ("auto", "llm") and cands:
-        if llm_available():
+    if rerank in ("auto", "llm") and cands:  # LLM rerank on the ARC model; heuristic when ARC is not configured
+        if arc_available():
             try:
-                cands = llm_rerank(opp, cands, s.anthropic_model, rules.flags)
-                method = f"llm:{s.anthropic_model}"
+                cands = arc_rerank(opp, cands, rules.flags)
+                method = f"llm:arc:{arc_model()}"
             except Exception as e:
                 if rerank == "llm":
                     raise
-                log.warning("LLM rerank failed (%s); using heuristic", e)
+                log.warning("ARC rerank failed (%s); using heuristic", e)
                 cands = heuristic_rerank(opp, cands)
         elif rerank == "llm":
-            raise SystemExit("rerank=llm but no Anthropic credentials (set ANTHROPIC_API_KEY)")
+            raise SystemExit("rerank=llm but ARC is not configured (set ARC_LLM_BASE_URL, ARC_LLM_API_KEY, "
+                             "VTGRANTS_MODEL_A[_FAMILY], VTGRANTS_MODEL_B[_FAMILY])")
         else:
             cands = heuristic_rerank(opp, cands)
+    elif rerank == "claude" and cands:  # opt-in only: the Anthropic API
+        if not claude_available():
+            raise SystemExit("rerank=claude needs the llm extra (anthropic) and ANTHROPIC_API_KEY")
+        cands = llm_rerank(opp, cands, s.anthropic_model, rules.flags)
+        method = f"llm:{s.anthropic_model}"
     elif cands:
         cands = heuristic_rerank(opp, cands) if rerank != "none" else cands
     if rules.allowed_stages is not None:

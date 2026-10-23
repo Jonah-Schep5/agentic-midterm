@@ -4,11 +4,12 @@ Run date: 2026-09-23. Data: 501-person College of Science roster, 21,485 Scopus 
 and 585 NIH awards to VT (2012–2026), and 902 open Grants.gov opportunities that list VT as
 eligible. Models: `BAAI/bge-small-en-v1.5` (dense) blended 0.7/0.3 with `lsa-256` (TF-IDF + SVD).
 
-**The LLM rerank was not exercised live.** This environment has no Anthropic credentials, so every
-ranking below uses the heuristic rerank (similarity order plus an extractive rationale). The LLM
-path, including dropping invented citations, is covered by a mocked-client unit test
-(`tests/test_integration.py::test_llm_rerank_drops_invented_citations`). Re-run the spot-check with
-`ANTHROPIC_API_KEY` set before trusting LLM fit scores.
+**The rankings below use the heuristic rerank** (similarity order plus an extractive rationale);
+they were measured before the LLM rerank moved to ARC. The LLM rerank now runs on the ARC model
+(`vt-arc-llm`), and dropping invented citations is covered by unit tests. A live top-20 run on
+grantsgov:278447 (NSF Computational Mathematics) took ~50 s, put the mathematicians at fit 72–90
+and scored the adjacent computational chemists 30–45, and dropped no citations. Re-run the
+spot-check with ARC configured before trusting LLM fit scores.
 
 ## 1. Entity resolution
 

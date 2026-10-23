@@ -161,7 +161,7 @@ def embed(model: Optional[str] = typer.Option(None, help="one model: sentence-tr
 
 @app.command()
 def match(grant: str = typer.Option(..., "--grant", help="opportunity id, e.g. grantsgov:357578, or its number"),
-          top: int = 20, rerank: str = typer.Option("auto", help="auto|llm|heuristic|none"),
+          top: int = 20, rerank: str = typer.Option("auto", help="auto (ARC LLM if configured) | llm | heuristic | none | claude"),
           out: Optional[Path] = typer.Option(None, help="CSV path (default data/matches/<grant>.csv)"),
           copis: str = typer.Option("auto", help="co-PI suggestions: auto (multidisciplinary calls) | always | never")):
     """Rank faculty for one opportunity: hard filters -> retrieval -> rerank."""
