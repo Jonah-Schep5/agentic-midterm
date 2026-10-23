@@ -1,0 +1,25 @@
+grantsgov:302271  PD-18-1269  Statistics
+agency=U.S. National Science Foundation  close=2026-12-15  method=heuristic
+excluded: 118 faculty ('Postdoctoral Associate' not PI-eligible by default: 92, no publication/award evidence in database: 26)
+ 1. Van Mullekom, Jennifer H.    Statistics             fit=74.7  sim=0.624
+      Closest evidence: "The current landscape of academic statistical and data science collaboration units with examples" (publication, 2024); "The 4Es of effective statistical practice and data science partnerships: A primer for external organizations and academia" (publication, 2026). Overlapping topics: data science, statistics. Score is embedding similarity only (no LLM review).
+ 2. DeHart, Stephanie P.         Statistics             fit=65.9  sim=0.598
+      Closest evidence: "Discussion on “Effective interdisciplinary collaboration between statisticians and other subject matter experts”" (publication, 2019); "The 4Es of effective statistical practice and data science partnerships: A primer for external organizations and academia" (publication, 2026). Overlapping topics: interdisciplinary team, statistical engineering, data science, statistical modeling. Score is embedding similarity only (no LLM review).
+ 3. Hong, Yili                   Statistics             fit=53.9  sim=0.562
+      Closest evidence: "Applied Statistics in the Era of Artificial Intelligence: A Review and Vision" (publication, 2026); "Big data and reliability applications: The complexity dimension" (publication, 2018). Overlapping topics: applications, statistics. Score is embedding similarity only (no LLM review).
+ 4. Deng, Xinwei                 Statistics             fit=53.9  sim=0.562
+      Closest evidence: "Applied Statistics in the Era of Artificial Intelligence: A Review and Vision" (publication, 2026); "Discussion on “statistical solutions for interdisciplinary problem-solving”" (publication, 2026). Overlapping topics: interdisciplinary, statistical, statistics, modeling. Score is embedding similarity only (no LLM review).
+ 5. Hanlon, Alexandra L.         Statistics             fit=49.9  sim=0.550
+      Closest evidence: "The current landscape of academic statistical and data science collaboration units with examples" (publication, 2024); "Ensuring Reproducible Research through Rigorous Study Design, Statistical Analysis Planning, and Data Presentation within a Team Science Framework" (funded award, 2024). Overlapping topics: data science, statistics. Score is embedding similarity only (no LLM review).
+ 6. Driscoll, Anne R.            Statistics             fit=48.1  sim=0.544
+      Closest evidence: "Research in network monitoring: Connections with SPM and new directions" (publication, 2021); "A critical assessment of neutrosophic statistical methods" (publication, 2025). Overlapping topics: interdisciplinary, statistical, methods. Score is embedding similarity only (no LLM review).
+ 7. Spanos, Aris                 Economics              fit=44.0  sim=0.532
+      Closest evidence: "Error statistical modeling and inference: Where methodology meets ontology" (publication, 2015); "Statistical modeling and inference in the era of Data Science and Graphical Causal modeling" (publication, 2022). Overlapping topics: Data Science. Score is embedding similarity only (no LLM review).
+ 8. Schwob, Michael R.           Statistics             fit=43.1  sim=0.529
+      Closest evidence: "Exercises in statistical reasoning" (publication, 2025); "Statistical Implementations of Agent-Based Demographic Models" (publication, 2020). Overlapping topics: statistical. Score is embedding similarity only (no LLM review).
+ 9. Gel, Yulia                   Statistics             fit=41.2  sim=0.524
+      Closest evidence: "Conversations with Gábor J. Székely" (publication, 2023); "Estimation of river and stream temperature trends under haphazard sampling" (publication, 2016). Score is embedding similarity only (no LLM review).
+10. Liu, Meimei                  Statistics             fit=40.7  sim=0.522
+      Closest evidence: "Advancing Nonparametric Online Inference: Optimal Uncertainty Quantification and Decision-Making for Streaming Data" (funded award, 2024); "ATD: Inductive Spatiotemporal Graph Encoding for Interpretable and Transferable Deep Learning with Application in Human Dynamics" (funded award, 2021). Overlapping topics: uncertainty, stochastic. Score is embedding similarity only (no LLM review).
+
+CSV: /mnt/d/School/ADSAI/agentic_midterm/data/matches/grantsgov_302271.csv   run_id: 0624ad8adac8

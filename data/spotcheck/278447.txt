@@ -1,0 +1,25 @@
+grantsgov:278447  PD-16-1271  Computational Mathematics
+agency=U.S. National Science Foundation  close=2026-12-01  method=heuristic
+excluded: 118 faculty ('Postdoctoral Associate' not PI-eligible by default: 92, no publication/award evidence in database: 26)
+ 1. Miedlar, Agnieszka K.        Mathematics            fit=60.5  sim=0.582
+      Closest evidence: "CAREER: Acceleration Methods, Iterative Solvers and Heterogeneous Architectures: The New Landscape of Large-Scale Scientific Simulations" (funded award, 2023); "RANDOMIZED ALGORITHMS FOR ROUNDING IN THE TENSOR-TRAIN FORMAT" (publication, 2023). Overlapping topics: algorithms, methods. Score is embedding similarity only (no LLM review).
+ 2. Embree, Mark P.              Mathematics            fit=59.7  sim=0.579
+      Closest evidence: "Algorithms for Large-Scale Nonlinear Eigenvalue Problems: Interpolation, Stability, Transient Dynamics" (funded award, 2017); "Polynomial preconditioned arnoldi with stability control" (publication, 2021). Overlapping topics: algorithms, problems, through. Score is embedding similarity only (no LLM review).
+ 3. Norton, Anderson H.          Mathematics            fit=59.2  sim=0.577
+      Closest evidence: "Mathematics as a coordination of (Inter)actions" (publication, 2019); "Mathematical metaphors presuppose common logico-mathematical structures" (publication, 2021). Overlapping topics: mathematical, mathematics. Score is embedding similarity only (no LLM review).
+ 4. Deng, Xinwei                 Statistics             fit=55.5  sim=0.567
+      Closest evidence: "Expeditions: Collaborative Research: Global Pervasive Computational Epidemiology" (funded award, 2020); "Collaborative Research: Design, Modeling and Active Learning of Quantitative-Sequence Experiments" (funded award, 2023). Overlapping topics: computational, mathematical. Score is embedding similarity only (no LLM review).
+ 5. Crawford, Thomas D.          Chemistry              fit=54.9  sim=0.565
+      Closest evidence: "Collaborative Research: Frameworks: Software Infrastructure for Next-Generation Quantum Chemistry" (funded award, 2024); "Collaborative Research: SI2-SSI: Removing Bottlenecks in High Performance Computational Science" (funded award, 2015). Overlapping topics: computational. Score is embedding similarity only (no LLM review).
+ 6. Rudi, Johann                 Mathematics            fit=54.4  sim=0.563
+      Closest evidence: "CG-Kit: Code Generation Toolkit for performant and maintainable variants of source code applied to Flash-X hydrodynamics simulations" (publication, 2025); "Domain-Specific Runtime to Orchestrate Computation on Heterogeneous Platforms" (publication, 2022). Overlapping topics: computation, through. Score is embedding similarity only (no LLM review).
+ 7. Gugercin, Serkan             Mathematics            fit=53.8  sim=0.562
+      Closest evidence: "Collaborative Research: Nonlinear Balancing: Reduced Models and Control" (funded award, 2022); "Algorithms for Large-Scale Nonlinear Eigenvalue Problems: Interpolation, Stability, Transient Dynamics" (funded award, 2017). Overlapping topics: algorithms, problems. Score is embedding similarity only (no LLM review).
+ 8. Valeyev, Eduard F.           Chemistry              fit=51.4  sim=0.554
+      Closest evidence: "Madness: A multiresolution, adaptive numerical environment for scientific simulation" (publication, 2016); "Collaborative Research: SI2-SSI:Task-based Environment for Scientific Simulation at Extreme Scale (TESSE)" (funded award, 2015). Overlapping topics: efficient. Score is embedding similarity only (no LLM review).
+ 9. De Sturler, Eric             Mathematics            fit=49.6  sim=0.549
+      Closest evidence: "Efficient Solver Algorithms for Graphical Processing Units" (funded award, 2022); "OP: Collaborative Research: Novel Feature-Based, Randomized Methods for Large-Scale Inversion" (funded award, 2017). Overlapping topics: algorithms, efficient, methods. Score is embedding similarity only (no LLM review).
+10. Gel, Yulia                   Statistics             fit=49.0  sim=0.547
+      Closest evidence: "A simplicial epidemic model for COVID-19 spread analysis" (publication, 2024); "Catalysing virtual collaboration: The experience of the remote TIES working groups" (publication, 2024). Overlapping topics: problems. Score is embedding similarity only (no LLM review).
+
+CSV: /mnt/d/School/ADSAI/agentic_midterm/data/matches/grantsgov_278447.csv   run_id: a3bd0cf7746d

@@ -1,0 +1,27 @@
+grantsgov:363621  26-523  MPS Physics Research Programs (MPS Physics)
+agency=U.S. National Science Foundation  close=2076-08-17  method=heuristic
+  ! umbrella solicitation spanning many programs: ranking reflects its generic description
+  ! close date 2076-08-17 is a placeholder (continuous submission)
+excluded: 118 faculty ('Postdoctoral Associate' not PI-eligible by default: 92, no publication/award evidence in database: 26)
+ 1. Anderson, Lara B.            Physics                fit=46.2  sim=0.539
+      Closest evidence: "String Compactifications: From Geometry To Effective Field Theory" (funded award, 2017); "String Phenomenology and Geometry" (funded award, 2014). Overlapping topics: theory. Score is embedding similarity only (no LLM review).
+ 2. Crawford, Thomas D.          Chemistry              fit=45.3  sim=0.536
+      Closest evidence: "Collaborative Research: Frameworks: Software Infrastructure for Next-Generation Quantum Chemistry" (funded award, 2024); "Collaborative Research: SI2-SSI: Removing Bottlenecks in High Performance Computational Science" (funded award, 2015). Overlapping topics: quantum, science. Score is embedding similarity only (no LLM review).
+ 3. Pitt, Mark L.                Physics                fit=43.5  sim=0.531
+      Closest evidence: "Precision Standard Model Tests With Parity-Violating Electron Scattering" (funded award, 2014); "Probing the Standard Model and Nuclear Structure with Parity-Violating Electron Scattering" (funded award, 2017). Overlapping topics: nuclear. Score is embedding similarity only (no LLM review).
+ 4. Gray, James A.               Physics                fit=43.1  sim=0.529
+      Closest evidence: "String Compactifications: From Geometry To Effective Field Theory" (funded award, 2017); "String Compactifications: From Geometry to Effective Field Theory" (funded award, 2026). Overlapping topics: theory. Score is embedding similarity only (no LLM review).
+ 5. Minic, Djordje               Physics                fit=41.6  sim=0.525
+      Closest evidence: "White paper and roadmap for quantum gravity phenomenology in the multi-messenger era" (publication, 2025); "Universal acceleration and fuzzy dark matter" (publication, 2024). Overlapping topics: dark energy. Score is embedding similarity only (no LLM review).
+ 6. Scarola, Vito W.             Physics                fit=40.8  sim=0.523
+      Closest evidence: "NSF POSE: Phase II: Ecosystem of the Applications and Libraries for Physics Simulations (ALPS)" (funded award, 2026); "Two-particle correlation functions in cluster perturbation theory: Hubbard spin susceptibilities" (publication, 2020). Overlapping topics: physics, theory. Score is embedding similarity only (no LLM review).
+ 7. Boer, Marie                  Physics                fit=40.5  sim=0.522
+      Closest evidence: "AI for nuclear physics: the EXCLAIM project" (publication, 2025); "Nonperturbative transverse-momentum-dependent effects in dihadron and direct photon-hadron angular correlations in p+p collisions at s =200 GeV" (publication, 2018). Overlapping topics: nuclear, effects, physics. Score is embedding similarity only (no LLM review).
+ 8. Khodaparast, Giti            Physics                fit=40.4  sim=0.521
+      Closest evidence: "Collaborative Research: GCR: Mineral Detection of Dark Matter" (funded award, 2024); "High-field magnetic circular dichroism in ferromagnetic InMnSb and InMnAs: Spin-orbit-split hole bands and g factors" (publication, 2015). Overlapping topics: dark. Score is embedding similarity only (no LLM review).
+ 9. Valeyev, Eduard F.           Chemistry              fit=40.3  sim=0.521
+      Closest evidence: "Collaborative Research: Frameworks: Sustainable Open-Source Quantum Dynamics and Spectroscopy Software" (funded award, 2022); "Collaborative Research: SI2-SSI: Software Framework for Electronic Structure of Molecules and Solids" (funded award, 2016). Overlapping topics: quantum. Score is embedding similarity only (no LLM review).
+10. Heremans, Jean J.            Physics                fit=39.1  sim=0.517
+      Closest evidence: "Equipment: MRI: Track 1: Acquisition of a Cryogen-Free Sub-Kelvin Variable-Temperature System for Electronic and Quantum Materials Measurements" (funded award, 2026); "Interaction of Coherent Electronic Spin Current with Antiferromagnetic Order" (funded award, 2020). Overlapping topics: quantum. Score is embedding similarity only (no LLM review).
+
+CSV: /mnt/d/School/ADSAI/agentic_midterm/data/matches/grantsgov_363621.csv   run_id: da38800e3435

@@ -1,0 +1,37 @@
+grantsgov:363829  FA955026S0003  Air Force Fiscal Year 2027 Young Investigator Program (YIP)
+agency=Air Force Office of Scientific Research  close=2026-12-04  method=heuristic
+  ! citizenship/residency requirement in text
+  ! career-stage program open to any research topic: similarity is a weak signal here; review the full eligible list
+excluded: 432 faculty (career stage 'mid': 74, career stage 'instructional': 109, career stage 'senior': 115, career stage 'research': 38, career stage 'admin': 3, career stage 'postdoc': 92, no publication/award evidence in database: 1)
+ 1. Booth, Annie S.              Statistics             fit=27.0  sim=0.481
+      Closest evidence: "MATH-DT: Gradient-enhanced Deep Gaussian Processes for Optimization of Diffusive High-Speed Unsteady Mixers" (funded award, 2025); "Voronoi candidates for Bayesian optimization" (publication, 2026). Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: early-career program
+ 2. Hickman, Louis               Psychology             fit=24.2  sim=0.473
+      Closest evidence: "Reducing subgroup differences in personnel selection through the application of machine learning" (publication, 2023); "Developing Leadership Competencies for STEM Fields: The Case of Purdue Polytechnic Leadership Academy" (publication, 2019). Overlapping topics: selection, through. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: early-career program
+ 3. Gray, Austin D.              Biological Sciences    fit=22.3  sim=0.467
+      Closest evidence: "CAREER: The Plastisphere of Pond Ecosystems: Understanding the function and fate of novel carbon in biogeochemical hotspots" (funded award, 2025); "Atmospheric Deposition of Microplastics in South Central Appalachia in the United States" (publication, 2025). Overlapping topics: career, beyond, review. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: early-career program
+ 4. Rudi, Johann                 Mathematics            fit=21.2  sim=0.464
+      Closest evidence: "CG-Kit: Code Generation Toolkit for performant and maintainable variants of source code applied to Flash-X hydrodynamics simulations" (publication, 2025); "Collaborative Research: Bridging short and long time scales in global plate tectonics through solver adaptivity" (funded award, 2024). Overlapping topics: through, time. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: early-career program
+ 5. Liu, Meimei                  Statistics             fit=20.5  sim=0.462
+      Closest evidence: "Advancing Nonparametric Online Inference: Optimal Uncertainty Quantification and Decision-Making for Streaming Data" (funded award, 2024); "ATD: Inductive Spatiotemporal Graph Encoding for Interpretable and Transferable Deep Learning with Application in Human Dynamics" (funded award, 2021). Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: early-career program
+ 6. Farcas, Ionut-Gabriel        Mathematics            fit=20.3  sim=0.461
+      Closest evidence: "MATH-DT: Advancing Digital Twins for Jet Engines Through Mathematical and Computational Innovation" (funded award, 2024); "Turbulence suppression by energetic particles: A sensitivity-driven dimension-adaptive sparse grid framework for discharge optimization" (publication, 2021). Overlapping topics: through. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: early-career program
+ 7. Figg, Charles A.             Chemistry              fit=17.7  sim=0.453
+      Closest evidence: "CAREER: Placing Single Vinyl Ethers within Synthetic Polymers" (funded award, 2025); "The journey to encoding proteins into defined oligomers" (publication, 2022). Overlapping topics: within, career, single. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: early-career program
+ 8. Gulseven, Zehra              Psychology             fit=17.4  sim=0.452
+      Closest evidence: "A Cross-National Study on Prosocial Behaviors in Emerging Adulthood During the COVID-19 Pandemic" (publication, 2025); "Patterns of afterschool settings: Are they related to changes in academic and social functioning in children and adolescents?" (publication, 2024). Overlapping topics: against, related, early, young. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: early-career program
+ 9. Mevers, Emily E.             Chemistry              fit=16.8  sim=0.450
+      Closest evidence: "Innovation through Interactions" (funded award, 2023); "A plant-responsive bacterial-signaling system senses an ethanolamine derivative" (publication, 2018). Overlapping topics: through. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: early-career program
+10. Schwob, Michael R.           Statistics             fit=15.7  sim=0.447
+      Closest evidence: "Geostatistical capture–recapture models" (publication, 2024); "Exercises in statistical reasoning" (publication, 2025). Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: early-career program
+
+CSV: /mnt/d/School/ADSAI/agentic_midterm/data/matches/grantsgov_363829.csv   run_id: 455d48d03b64

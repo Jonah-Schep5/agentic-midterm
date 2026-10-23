@@ -1,0 +1,373 @@
+---
+title: "Mid-term Project Requirements, Questions and Architecture"
+author: "jonahs23"
+format:
+  pdf:
+    fig-pos: "H"
+---
+
+## Mid-term Project Definition
+
+The project you are designing here is the **[Mid-Term Project Specifications](../projects/grant_teams_midterm_project/specifications.qmd)** — the grants.gov solicitation harvester and VT College of Science team builder. Read it end to end (requirements, use cases, deliverables, rubric, and the *Questions for Consideration*) before you start this exercise.
+
+## Assignment Overview
+
+Anyone can build an agentic system with Claude Code or Open Code.  _Can you build one that is reliable, safe, cost effective and meets all the requirements every time it's run?_  It's time to put on your AI architect hat and address LLM/RAG shortcomings with a good agentic AI design.
+
+## Rubric
+
+This is a 500 point exercise.  It's an assessment of how much you have learned up to this point.  Please take it seriously.  It's as important as the project output.  You should complete this Quarto markdown file (.qmd) and turn it in along (as .qmd) with a quarto rendered PDF version (.pdf).  Add `format: pdf` to the yaml header of this file and then run `quarto render yourfilename.qmd` to build the PDF.
+
+## Important Note
+
+This work must be done 100% without assistance from any AI.  I need to know that *YOU* have learned the material. I know that Claude knows it.  **Any use of AI will be easily detected and will be treated as an Honor Code violation.  Please take this seriously.**
+
+## Requirements
+
+Refer back to the course material in the `Projects` section and complete this list of requirements.  List as many as you can (20 is not meaningful here). This is a critical step!  Any person or LLM should be able to fully understand **all** requirements for the application from this list.
+
+Each requirement below is written so that it can be checked. Where a requirement states a threshold, that threshold is the acceptance criterion.
+
+### Data, ingest, and storage
+
+1. The solution must harvest open solicitations from grants.gov and store them in a local JSON database.
+2. The solution must archive closed solicitations in a separate local JSON database, and must move a solicitation from the open store to the closed store once its close date has passed.
+3. The solution must not re-fetch a solicitation already held in either database. Record identity is the pair (opportunity number, version). An amended solicitation is a new version and must be stored as a new record with the prior version retained.
+4. The solution must refresh the grants databases on user request, must report how many records were added, amended, and archived, and must leave both databases unchanged if a harvest fails partway through.
+5. The solution must harvest faculty publication data from Elsevier, storing author and publication relationships in a local graph database and publication text in a local vector store.
+6. The solution must record, for every faculty record, the date on which its publication and metric data was last refreshed, and must display that date wherever a metric is shown to the user.
+7. The solution must define the eligible faculty population explicitly, as a stored roster of VT College of Science faculty rather than as something inferred at query time, and must support refreshing that roster.
+8. The solution must assign each faculty member one canonical identifier owned by a single store, and must resolve external author records to that identifier. Records that cannot be resolved confidently must be written to a review queue rather than guessed.
+9. The solution must respect the rate limits and terms of use of grants.gov and Elsevier, must read all API credentials from the environment rather than from source, and must not redistribute Scopus-derived data beyond what the license permits.
+10. The solution must keep LLMs out of direct database access. All reads and writes pass through the service layer; agents may read only through named, read-only tools, and no agent may write to any store.
+
+### User interface and session
+
+11. The solution must provide a user-friendly interface in Streamlit. The UI communicates only with the FastAPI service layer and never with a store directly.
+12. The solution must provide user-controlled filters over all databases, so a user can navigate and search by due date, faculty name, estimated award amount, agency, and program area.
+13. The solution must archive generated teams so a user can leave and return. Each archived team is stored against the (opportunity number, version) it was built for, and must be marked stale if that solicitation is later amended.
+14. The solution must place the user in a chat interface after generation, able to answer questions about the team, explain the reasoning behind it, and accept revision requests. A revision request that changes team membership must re-run the selection path with the user's retained members held fixed, rather than being answered conversationally.
+15. The solution must let the user export the team, its justification, and its citations.
+16. The solution must show build progress by stage, and must report the elapsed time and the LLM cost of each completed build.
+
+### Solicitation understanding and team quality
+
+17. The solution must extract a structured requirement set from each solicitation before retrieval: topic areas, required competencies, PI eligibility rules, limited-submission constraints, cost share, budget ceiling, and deadline. All downstream selection must work from this object rather than from raw solicitation text.
+18. A team is acceptable only if it covers every required competency from requirement 17 at least once, includes at least one member eligible to serve as PI, and fits the solicitation's stated personnel and budget constraints. Acceptability is defined this way deliberately: whether a team would win the award is not observable at build time and so cannot be a requirement.
+19. The solution must minimize team size subject to requirement 18. No member may be added who does not cover a competency or fill a role that no existing member already covers.
+20. The solution must treat faculty availability as an input, using recorded current award load and any recorded unavailability, and must not propose a member who cannot take on the effort.
+21. The solution must designate exactly one team leader and state a data-backed reason for the choice. The primary signal is prior PI and award history; seniority and citation metrics are tiebreaks only. The output must name which signal decided the choice.
+22. The solution must use contributor metrics (h5), publication recency, and journal quartile as inputs to both member selection and role assignment. The weighting among them must be stated and configurable rather than left to model judgment.
+23. The solution must abstain when it cannot form an acceptable team, naming which competencies are uncovered, that no eligible PI was found, or that the retrieved evidence was too weak to judge. It must never return a team that fails requirement 18.
+
+### Grounding and traceability
+
+24. Every factual claim in the output must carry a citation to a specific source record — a publication, a metric field, or a solicitation section — together with the quoted span, and the user must be able to trace any claim back to the original text in the UI.
+25. Numeric values shown to the user must be read from the database rather than generated by a model. Any numeric claim appearing in generated text must be validated against its source record before display, and a mismatch must block the output.
+26. The solution must keep the source materials and justifications with the archived team, linked to that specific build.
+
+### Cost, reliability, and evaluation
+
+27. The solution must use ARC-hosted models only, and must use at least two different model families, so that no model family reviews its own output.
+28. The solution must enforce a per-build budget — hard caps on LLM calls, retrieval calls, and dollar cost — in the service layer. Exceeding a cap must abort the build with a partial explanation rather than continue. Deliberation loops are capped at three rounds.
+29. The solution must be reproducible: five runs over the same solicitation and user prompt must produce teams whose pairwise membership overlap is at least 0.8 by Jaccard index, and must name the same leader in at least four of the five runs.
+30. The solution must reduce sycophancy, position bias, and arithmetic error structurally rather than by instruction: all scoring arithmetic is performed in code, candidate ordering is canonicalized before any model sees it, and critique is performed by a different model family than generation.
+31. The solution must degrade gracefully when an upstream dependency fails, naming the unavailable component, and must never present partial data as if it were complete.
+32. The solution must log, for each build: prompt versions, retrieved record identifiers, optimizer input and output, the model and family used for every call, token counts, cost, and the final team — enough to reproduce and audit the run.
+33. The solution must be evaluated against a held-out set of past solicitations with known funded teams, measuring competency coverage, overlap with the actual funded team, abstention correctness, and run-to-run stability. See `EVAL.md`.
+
+### Deliberation protocol
+
+These requirements govern how agents produce, critique, and release a team. They follow the *10 Principles for Reliable Multi-Agent Systems*; the principle each one implements is given in brackets, and the full mapping is in the Principles Alignment section at the end.
+
+34. The structured requirement set from requirement 17 must be extracted twice, independently, by two different model families, and the two results compared field by field in code. Every extracted field must cite the solicitation span it came from. Fields on which the extractions disagree must be highlighted to the user at the confirmation step. [P2, P4, P8, P10]
+35. The competency coverage matrix the optimizer consumes (which faculty member evidences which required competency) must be built one (faculty, competency) pair at a time against a fixed rubric, in a fresh context with no access to any draft team. Every positive entry must cite a publication record and quoted span; an entry without one counts as not covered. [P6, P8]
+36. Candidate teams must be drafted independently before any drafter or critic sees another draft. The optimizer produces one draft. At least one LLM drafter produces another from the same requirement set, coverage matrix, and candidate pool, without access to the optimizer's output. Every draft uses one schema: members, roles, leader, and a (competency, record id, span) triple per member, with no free prose. [P2, P4]
+37. Drafts must reach critics under neutral labels (`draft-a`, `draft-b`) assigned by a shuffle seeded on the build id, rendered through one common template. Neither critics nor drafters may learn which draft came from the optimizer or from which model, and critique returned to a drafter carries no author attribution. Only the orchestrator holds the label-to-source mapping, and it is logged. [P3]
+38. Critics must be asked to falsify, not to review. For each draft a critic must name (a) the member whose competency evidence is weakest, with the record that shows it, (b) any member whose removal leaves the team acceptable, (c) the extracted requirement most likely to be wrong, and (d) any cited span that does not support its claim. Every finding must reference a record id or a member so that code can check it. A critic may report "no falsifying evidence found" or abstain, and neither counts as approval. Each critique round starts a fresh critic context containing only the current anonymized drafts and the requirement set, never the transcript of earlier rounds. Critics are read-only and run on a different model family from the LLM drafter. [P5, P6, P9]
+39. Release must be decided by a deterministic verifier, never by agent agreement. The verifier re-checks every draft against the full requirement 18 constraint set with the same constraint model the optimizer uses, re-checks minimality (requirement 19) by attempting to remove each member, checks provenance (requirements 24 and 25), and applies every critic finding that code confirmed. Among the drafts that pass, the winner is chosen by the configured scoring in code (requirement 22), tie-broken on canonical faculty id. A failure returns to the drafters with its reasons and the dissent record attached, within the three-round cap of requirement 28; when the cap is reached the build abstains under requirement 23. Critic approval is never an exit condition. [P1, P9]
+40. The verifier must be hard to game. Some checks are held out of every drafter and critic prompt: each cited publication must be linked in the graph to the canonical id of the faculty member it is cited for, and each (claim, span) pair must be judged for support by a fresh-context judge on a different model family from the text's author. The pipeline must pass a planted-error suite (fabricated metric, citation to another author's paper, uncovered competency, removable member, instruction injected into an abstract), run in CI and as sampled canary builds in production; a plant that reaches the user fails the release. [P7]
+41. The solution must keep a dissent record for every build: unresolved critic findings, members present in one draft but not another, extractor disagreements, and critic abstentions, each with its reason, its record ids, and the critic's stated confidence. The dissent record is archived with the team (requirement 26), shown beside the team in the UI, and included in the export (requirement 15). A build with a non-empty dissent record is flagged for human review. [P9, P10]
+42. The evaluation in requirement 33 must compare the full pipeline against two baselines on the same held-out set: the optimizer alone with no LLM deliberation, and a single agent given the same call budget with majority voting over its samples. It must also report the flip rate of each critique round, counting changes that move a draft from verifier-pass to fail or away from the funded team (right to wrong) against the reverse. If deliberation does not beat the optimizer-alone baseline by more than run-to-run noise, it is removed from the default path. [P10]
+
+### Stretch goals and non-goals
+
+- (STRETCH) An optional "Feeling lucky" toggle that plays gambling sound effects when **Build Team** is clicked.
+- (STRETCH) A Tree-of-Thoughts visualization of parallel team construction, showing candidate teams being branched, reviewed, and pruned, with the user able to stop a branch. Not the main implementation path.
+- Explicit non-goals: the system does not predict funding outcomes, does not submit proposals, does not contact faculty, and holds no personnel data beyond the published scholarly record and the public award record.
+
+## LLM / RAG Issues
+
+Referring back to the lectures on LLM and RAG, what are the specific issues that you must overcome with good agentic AI design/architecture/patterns **to meet the requirements**?  **Make sure you point back to a specific requirement**.  Don't solve the issue yet. Just identify it.  You should have a fair number of these (between 5 and 20).
+
+These are grouped by issue rather than by requirement, because the same failure mode threatens several requirements at once and the same requirement is threatened by several failure modes.
+
+1. **Retrieval volume bias** (threatens requirements 18, 19, 22, 33). Prolific and senior faculty have more indexed publications, so they occupy more of the top-k results, so they are selected more often. A junior faculty member with one highly relevant paper is invisible. No downstream reviewer can correct this, because every reviewer only ever sees the candidates retrieval already surfaced.
+2. **Vocabulary and domain mismatch** (17, 24). Solicitations are written in program-office language about broad impact and program priorities; abstracts are written in narrow technical language. Embedding similarity across that gap is weak, and the weakness is silent — retrieval always returns something.
+3. **Similarity is not capability, and top-k truncates** (18, 19). Cosine similarity measures topical resemblance between one document and one call. It does not encode whether a person can actually do the work, whether the work is recent, or whether they fit the role the grant needs. A fixed k also silently discards the tail where a specialist competency may be the only match.
+4. **Query-rewriting drift** (17, 24, 29). An LLM that rewrites the query before retrieval changes what is searched, and its error is invisible to everything downstream, because every later component sees only the rewritten query and never the user's original intent.
+5. **Author disambiguation failure** (8, 21, 22, 25). Name collisions and name variants merge two researchers or split one. A wrong merge inflates h5 and award history, and those inflated values then flow into the optimizer, the leader choice, and the cited numbers. This corrupts the *deterministic* parts of the system, so determinism provides no protection against it.
+6. **Arithmetic and weighted comparison** (21, 22, 30). LLMs do not reliably compute, normalize, or compare weighted multi-criteria scores. Given metrics they pattern-match toward whoever reads as most impressive instead of applying the stated weighting.
+7. **Hallucinated metrics and citations** (24, 25). A model asked to justify a team will produce plausible h5 values, plausible co-authors, and plausible journal names. Plausible wrong numbers are worse than refusals here, because they look exactly like grounded ones.
+8. **Context overflow and lost-in-the-middle** (14, 26, 32). A long candidate list plus solicitation text plus three rounds of critique fills the window; candidates in the middle of the list receive less attention than those at the ends, and by the chat phase the original reasoning has been pushed out and will be reconstructed rather than recalled.
+9. **Position bias in the candidate list** (29, 30). The order in which retrieved faculty are listed shifts which ones get selected. Since retrieval order varies between runs, this is also a direct threat to reproducibility.
+10. **Sycophancy and self-preference in the critique loop** (27, 30). A critic from the same model family tends to agree with the generator, and over successive rounds a critic drifts toward endorsing whatever the builder last proposed, so the loop converges on agreement rather than on quality.
+11. **Trained-in confidence versus abstention** (23). Models are trained to be helpful and fluent, so they prefer a confident wrong answer to admitting insufficient evidence. Abstention is the single hardest behavior to obtain from prompting alone, and requirement 23 depends entirely on it.
+12. **Unbounded loops and call amplification** (28). ReAct loops, critique loops, oversized Tree-of-Thoughts expansion, and Chain-of-Verification all multiply calls, and none of them has a natural stopping point. Cost and latency grow without any signal that the answer has stopped improving.
+13. **Non-determinism from four distinct sources** (29). Sampling is only one. The others are approximate nearest-neighbour retrieval and tie-breaking in the vector index, concurrency between parallel branches, and multiple optimal solutions at equal objective value in the solver. Setting temperature to zero addresses one of the four, so reproducibility does not follow from it.
+14. **Prompt injection from untrusted text** (10, 24). Solicitation text and publication abstracts are external documents entering a tool-using agent's context. Text inside a retrieved document that reads as an instruction is an attack surface, and the agent has read tools attached.
+15. **Stale data presented confidently** (6, 31). A model has no way to know that the metrics it was handed are eighteen months old, and will present them in the present tense.
+16. **No ground truth, and a biased judge** (18, 33). Funding outcomes are unobservable at build time and confounded by everything outside the team composition. An LLM judge substituted for ground truth brings self-preference and verbosity bias, so it cannot be the only measure of quality.
+17. **Over-trust of the structured extractor** (17, 18). If extraction misses a required competency or an eligibility rule, every downstream component is confidently wrong in a way nothing detects, because all of them treat the extracted object as ground truth. Converting text to structure hides the uncertainty rather than removing it.
+18. **Anchoring on the first draft** (34, 36). A builder handed the optimizer's team edits it instead of judging the problem afresh, so agreement between the two shows anchoring, not independent confirmation. The same happens to a human shown a single extraction: they check what is on the screen and do not look for what is missing.
+19. **Identity and self-preference bias in review** (27, 37). A critic that knows which draft came from the optimizer, or from which model, weights it by source rather than content. A judge also rates text that reads like its own family's style more highly, so recognizable formatting or phrasing is enough to bias it.
+20. **"Review" invites approval, and approval looks like evidence** (38, 39). Asked to review, a model trained to be helpful tends to agree. A loop that exits when the critic approves therefore treats its weakest signal as its release condition, and accuracy can fall in later rounds as agents give up correct positions under pressure from peers.
+21. **A gameable verifier** (24, 40). A verbatim span check passes when the model quotes a real span that does not support the claim, or one taken from a different author's paper. A validator that is never tested against known errors can be present without ever blocking anything.
+22. **Dissent disappears at the round cap** (14, 41). When the loop stops at three rounds, unresolved objections are dropped and the output looks unanimous, which hides exactly the places where a human should look.
+23. **Coverage judgments laundered through the optimizer** (18, 35). CP-SAT is deterministic, but the coverage matrix it consumes ("does this person evidence this competency?") is a model judgment. A deterministic solver over unverified inputs makes that judgment look more trustworthy than it is.
+24. **Unmeasured gains from deliberation** (28, 42). The critique loop multiplies calls. Without a comparison against the optimizer alone and against a single agent with the same budget, there is no evidence that the loop helps rather than only costing more.
+
+## Basic  Architecture
+
+Write up a couple of paragraphs (in prose) on how you plan to design the solution.  What will be the general approach.  Don't solve the issues yet... just general approach.  What are the major pieces, how do they connect, etc.?
+
+**Session and control.** The user works in a Streamlit UI that talks to a FastAPI service layer. That service layer is also the orchestrator: it is the only component that calls other components. Retrieval does not call the graph, the graph does not call the optimizer, and the optimizer does not call the team builder — the orchestrator calls each in turn and holds the intermediate state. The stores and the blackboard are passive; they are read from and written to, and they never initiate anything. This is what makes requirement 10 enforceable rather than aspirational: there is exactly one place where database access happens, and agents reach it only through named read-only tools. Every build gets a build id, and every stage emits a progress event the UI can display.
+
+**Ingest.** A harvester pulls open solicitations from grants.gov into a JSON store, keyed on (opportunity number, version), so a record already present is never fetched again and an amendment lands as a new version beside the old one. A scheduled job moves solicitations whose close date has passed into the closed-solicitation store, which is also what prevents them being re-harvested. A separate Elsevier sync populates the publication vector store and the co-authorship graph, resolving each external author record to the canonical faculty identifier held in the roster; anything that cannot be resolved confidently goes to a review queue rather than being merged on a name match. Every faculty record carries the date it was last refreshed.
+
+**Solicitation parsing.** Before any retrieval happens, the solicitation is converted into a structured requirement object — topic areas, required competencies, PI eligibility rules, limited-submission constraints, budget ceiling, deadline — using schema-constrained generation so the output is validated against a schema rather than parsed out of prose. Extraction runs twice, on two model families that never see each other's output, and every field cites the solicitation span it came from. Code diffs the two results field by field. The merged object is shown to the user for correction before the build proceeds, with disagreements highlighted and each field linked to its span. That human checkpoint is cheap, happens once, and is the only defense against the failure mode where a missed competency makes every later component confidently wrong. The diff tells the user where to look instead of asking them to proofread everything.
+
+**Retrieval.** Queries are built from the structured object's own fields — program area, stated competencies, solicitation keywords — as a deterministic set, and the LLM-rewritten query is added as one more variant rather than replacing them. The union of the retrieved sets is used, which raises recall and keeps the original intent reachable even if the rewrite drifts. A per-author cap limits how many of any one researcher's publications may occupy the candidate set, so a prolific author cannot crowd out a specialist. The retrieved publications' authors are then expanded in the graph to pick up co-authorship ties and citing relationships. The result is split deliberately: numeric metrics go to the optimizer, and narrative context — who has published with whom, what the abstracts actually say — goes to the team builder agent.
+
+**Coverage matrix.** Before the optimizer runs, a coverage judge decides for each candidate which required competencies they evidence. It is scored item by item against a fixed rubric, batched one call per candidate, in a fresh context that never sees a draft team. Every "covered" entry must cite a publication record and span, and an uncited entry counts as uncovered. The matrix is cached per (solicitation version, faculty id) and its calls count against the build budget. This is the one model judgment the optimizer depends on, so it is made at arm's length and is fully traceable.
+
+**Candidate scoring and the optimizer.** A CP-SAT model holds one binary variable per candidate faculty member. The objective minimizes team size. The constraints are the ones that make a team acceptable: every required competency covered at least once, at least one member eligible to serve as PI, personnel and budget ceilings respected, availability respected, and an optional cap on members from any single department. Any member the user has chosen to retain enters as a pinned variable, which is how a revision request is honored without rebuilding from scratch. Tie-breaking is lexicographic on canonical faculty id so that two solutions of equal objective value do not alternate between runs. The optimizer is a drafter, not a decider. It produces one feasible, minimal, auditable draft and the proof that it satisfies the constraints.
+
+**Independent drafts.** In parallel with the optimizer, and without seeing its result, a team builder agent drafts its own team. It gets the same requirement set, coverage matrix, and candidate pool, the narrative context, and a read-only `query_publications` tool. The two drafts fail in different ways: the solver cannot read an abstract, and the agent cannot do arithmetic. Each draft uses the same schema of members, roles, leader, and one (competency, record id, span) triple per member, with no free prose, so a draft carries nothing that identifies who wrote it. The orchestrator writes the drafts to the blackboard as `draft-a` and `draft-b`, using a shuffle seeded on the build id, so the labels are reproducible but carry no information. Only the orchestrator holds the mapping.
+
+**Falsifying critique.** A skeptic agent on a different model family from the builder receives the anonymized drafts and the requirement set, and nothing else. Its job is to break each draft rather than review it: name the member with the weakest competency evidence, any member who could be removed with the team still acceptable, the requirement field most likely misextracted, and any span that does not support its claim. Each finding must point at a record id or a member so the orchestrator can check it in code. The skeptic may report that it found nothing or abstain, and neither counts as approval. It has critique authority but not write authority: it posts findings to the blackboard and never edits a team. Each round restarts the skeptic in a fresh context with only the current drafts, so earlier rounds cannot anchor it.
+
+**Verifier.** The verifier, not the skeptic, decides what is released. It re-runs the full constraint check on every draft (coverage, PI eligibility, personnel, budget, availability) using the optimizer's constraint model, tests minimality by attempting to remove each member, and applies every skeptic finding that code confirmed. Among the drafts that pass, the configured scoring in code picks the winner. If none passes, the reasons and the dissent record go back to the builder as unattributed findings for a revised draft, for at most three rounds, after which the build abstains. Agreement between the builder and the skeptic is never treated as evidence.
+
+**Grounding and validation.** Only after a team is chosen does a writer agent produce the prose justification, and that prose passes the provenance validator before anything reaches the user. Every claim must carry a (claim, source id, quoted span) triple. The validator confirms that each quoted span exists verbatim in the cited record, that the cited record is linked in the graph to the faculty member it is cited for, and that each cited metric equals the value in the database. Numeric fields are templated in from the store rather than generated, so the model never types an h5 index. As a held-out check that no agent prompt mentions, a fresh-context judge on the other model family scores each (claim, span) pair for support, which catches a real span quoted for a claim it does not make. A failed check blocks the output instead of flagging it. The same gate enforces abstention: if required competencies remain uncovered, no eligible PI exists, or retrieval similarity fell below threshold, the system reports what is missing rather than returning a team. The validator is itself tested: a planted-error suite of fabricated metrics, misattributed citations, uncovered competencies, removable members, and injected instructions runs in CI and as sampled canary builds, and any plant that gets through fails the release.
+
+**Dissent record.** Every build keeps a dissent record: unresolved skeptic findings with the skeptic's stated confidence, members present in one draft but not the other, extractor disagreements, and abstentions. It is archived with the team, displayed beside it, and included in the export. A non-empty record flags the build for human review, because an unresolved disagreement marks exactly where a person should look.
+
+**Persistence, chat, and budget.** The team, its citations, the optimizer's input and output, and the full call log are archived against the solicitation version, and marked stale if that solicitation is later amended. The chat interface answers from that stored run record rather than from conversational memory, so an answer about why someone was chosen is retrieved, not reconstructed. A membership change from chat re-enters the selection path with pinned members. The service layer counts calls, tokens, and dollars against a per-build cap and aborts with a partial explanation rather than continuing past it.
+
+**Build-time guardrails.** When the system is built with an agentic harness, the same principles apply to the coding agents. The harness denies edits to `tests/**` and to the planted-error suite, so a coding agent cannot make a check pass by weakening it. A stop hook runs the test suite and keeps the agent working until it passes. The held-out evaluation solicitations are never used to tune prompts or weights.
+
+### Assumptions and open questions
+
+- Required competencies can be extracted from solicitation text with enough reliability to constrain an optimizer. This is the assumption the whole design rests on, and the user-facing correction step exists because I do not fully believe it.
+- Prior PI and award history is available for VT College of Science faculty at sufficient coverage to drive leader selection. If coverage is poor, the leader rule degrades to seniority and becomes much weaker.
+- ARC exposes at least two model families with usable throughput, and conversation state is retained server-side. Both need to be verified rather than assumed.
+- Faculty availability and effort capacity may not exist as data anywhere accessible. If it does not, requirement 20 cannot be met as written and should be reduced to surfacing current award load for human judgment.
+- The independent LLM drafter, the second extractor, and the coverage judge add calls. I am assuming they fit within the per-build budget of requirement 28. Requirement 42 decides whether the deliberation loop stays, and if it does not beat the optimizer alone it should be cut rather than kept for appearance.
+- Open question: how should the system treat a solicitation where the best team crosses outside the College of Science? The spec scopes to the College, but the honest answer is sometimes outside it.
+
+**25 Bonus points for including a UML sequence diagram using a mermaid diagram.  **For this syntax (and only this syntax), I will allow LLM usage** but you need to prompt the LLM with the sequence diagram flow, actors and steps.  Include your prompt here.**
+
+I also had to iterate with the model on formatting so that the diagrams fit a rendered PDF page and did not run off the edge. The prompt I used for the diagram syntax:
+
+> Make a UML sequence diagram in mermaid for this system, split into two diagrams so each fits a PDF page.
+>
+> Participants in part one: User, Streamlit UI, Orchestrator (FastAPI), two Requirements Extractors on different model families, Retrieval layer over a publication vector store, Graph expansion over a co-authorship graph, Coverage Judge, CP-SAT Optimizer, Team Builder agent.
+>
+> Part one flow: the user filters and selects a solicitation in the UI; the UI asks the orchestrator to start a build; the orchestrator sends the solicitation text to both extractors in parallel, and each returns a structured requirement object with cited spans without seeing the other; the orchestrator diffs them in code and shows the merged object to the user with disagreements highlighted; the user confirms or corrects it; the orchestrator builds a deterministic query set from the object plus one LLM-rewritten variant and calls retrieval; retrieval returns candidate publications with a per-author cap applied; the orchestrator calls graph expansion to get co-authors and metrics; the orchestrator asks the coverage judge, one candidate at a time in a fresh context, which competencies each candidate evidences, and it returns a cited coverage matrix; then, in parallel and without either seeing the other, the optimizer drafts a minimal feasible team with a feasibility proof, and the team builder drafts its own team from the same inputs, optionally calling a read-only query_publications tool through the orchestrator.
+>
+> Participants in part two: Orchestrator, Blackboard, Skeptic agent (other model family), Verifier, Team Builder agent, Writer and Provenance Validator, Streamlit UI, User.
+>
+> Part two flow: the orchestrator writes both drafts to the blackboard under neutral labels draft-a and draft-b from a seeded shuffle; in a loop of at most three rounds, the orchestrator reads the anonymized drafts from the blackboard and sends them to a fresh skeptic, which tries to falsify each draft and returns findings or "nothing found"; the orchestrator writes the findings to the blackboard; the verifier re-checks constraints, minimality, and the confirmed findings and either picks a winner by code scoring, which ends the loop, or fails; on failure the orchestrator sends unattributed findings and the dissent record to the team builder, which returns a revised draft; then, if a team passed, the writer drafts the justification and the provenance validator checks spans, author links, numbers, and a held-out support judgment; on pass the UI shows the team, citations, and dissent record; on failure or round cap the system abstains and tells the user what is missing; afterward the user chats about the team, answered from the stored run record.
+>
+> Important: all component-to-component calls must go through the Orchestrator — retrieval must not call the graph and the graph must not call the optimizer. The blackboard is passive: only the orchestrator reads from and writes to it, and it never sends messages on its own. Keep the fonts and margins small enough that the diagram does not run off a PDF page.
+
+```{mermaid}
+%%| label: fig-seq-build
+%%| fig-cap: "Part 1: Dual extraction with human confirmation, retrieval, the cited coverage matrix, and two independent drafts. All component calls pass through the orchestrator."
+%%| fig-width: 7
+%%{init: {"sequence": {"wrap": false, "actorMargin": 22, "messageMargin": 26, "noteMargin": 10, "boxMargin": 10, "width": 96, "mirrorActors": false, "diagramMarginY": 30, "bottomMarginAdj": 30, "messageFontSize": 12, "noteFontSize": 11, "actorFontSize": 12}}}%%
+sequenceDiagram
+    actor U as User
+    participant UI as Streamlit UI
+    participant ORC as Orchestrator<br/>(FastAPI)
+    participant EX as Extractors<br/>(2 families)
+    participant RAG as Retrieval<br/>(ChromaDB)
+    participant GR as Graph<br/>Expansion
+    participant CJ as Coverage<br/>Judge
+    participant SOLV as Optimizer<br/>(CP-SAT)
+    participant TB as Team Builder<br/>Agent
+
+    U->>UI: Filter and select solicitation
+    UI->>ORC: Start build
+    par Independent extraction
+        ORC->>EX: Solicitation text (family A)
+    and
+        ORC->>EX: Solicitation text (family B)
+    end
+    EX-->>ORC: Two requirement sets + spans
+    Note over ORC: Field-by-field diff
+    ORC->>UI: Requirements, disagreements
+    U->>UI: Confirm or correct
+    UI->>ORC: Confirmed requirements
+
+    Note over ORC: Deterministic queries<br/>+ one rewritten variant
+    ORC->>RAG: Query set
+    RAG-->>ORC: Candidates<br/>(per-author cap)
+    ORC->>GR: Author ids
+    GR-->>ORC: Metrics, co-authors
+    ORC->>CJ: One candidate per call
+    CJ-->>ORC: Cited coverage matrix
+
+    par Independent drafts
+        ORC->>SOLV: Metrics, matrix, constraints
+        SOLV-->>ORC: Draft + feasibility proof
+    and
+        ORC->>TB: Matrix, pool, narrative
+        opt Needs more evidence
+            TB->>ORC: query_publications
+            ORC-->>TB: Abstracts
+        end
+        TB-->>ORC: Draft (no optimizer view)
+    end
+```
+
+```{mermaid}
+%%| label: fig-seq-review
+%%| fig-cap: "Part 2: Anonymized drafts, falsifying critique, the verifier as release decision, provenance validation, and the dissent record."
+%%| fig-width: 7
+%%{init: {"sequence": {"wrap": false, "actorMargin": 24, "messageMargin": 18, "noteMargin": 6, "boxMargin": 6, "width": 100, "mirrorActors": false, "diagramMarginY": 30, "bottomMarginAdj": 30, "messageFontSize": 12, "noteFontSize": 11, "actorFontSize": 12}}}%%
+sequenceDiagram
+    participant ORC as Orchestrator
+    participant BB as Blackboard
+    participant SK as Skeptic<br/>(family B)
+    participant VER as Verifier<br/>(code)
+    participant TB as Team Builder<br/>(family A)
+    participant WR as Writer +<br/>Validator
+    participant UI as Streamlit UI
+    actor U as User
+
+    ORC->>BB: draft-a, draft-b (seeded shuffle)
+
+    loop Max 3 rounds
+        ORC->>BB: Read anonymized drafts
+        ORC->>SK: Drafts only (fresh context)
+        Note over SK: Weakest evidence, removable<br/>member, bad span, misextraction
+        SK-->>ORC: Findings or "nothing found"
+        ORC->>BB: Findings
+        ORC->>VER: Drafts + findings
+        Note over VER: Constraints, minimality,<br/>confirmed findings
+        alt A draft passes
+            VER-->>ORC: Winner by code scoring
+        else None passes
+            VER-->>ORC: Fail + reasons
+            ORC->>TB: Unattributed findings + dissent
+            TB-->>ORC: Revised draft
+        end
+    end
+
+    opt Winner found
+        ORC->>WR: Winning team
+        Note over WR: Spans, author links, numbers,<br/>held-out support judge
+        WR-->>ORC: Pass, or fail + reason
+    end
+    alt Validated
+        ORC->>UI: Team, citations, dissent record
+        UI->>U: Display team + sources
+    else No winner or validation failed
+        ORC->>UI: Abstain + dissent record
+        UI->>U: What is missing
+    end
+
+    loop Follow-up chat
+        U->>UI: Question
+        UI->>ORC: Question
+        ORC-->>UI: Answer from run record
+        UI-->>U: Response
+    end
+```
+
+### Level of agency earned
+
+You should end your `Basic Architecture` with the level of agency you think is **earned** by this solution architecture.  Go back to the beginning of the course for the various levels.  **Make sure you give a quick summary of why it is earned.**
+
+What this architecture earns is a **bounded multi-agent deliberation loop with a human checkpoint at each end** — agents plan and critique within fixed limits, but a human confirms the extracted requirements going in and reviews the recommendation coming out. It does not earn autonomous action.
+
+The reason is blast radius and reversibility rather than model quality. Every effect of this system is a recommendation on a screen: it writes to no external system, moves no money, contacts no faculty member, and holds read-only tool-mediated access to its own stores, so a wrong answer costs a human some reading time and is reversible by closing the tab. That is what justifies letting agents loop at all. What stops it short of autonomy is that the thing we actually care about — whether this team would win the award — is not observable at build time, so the system can never confirm it was right. Without an observable success signal, the only honest check is a human one, and the human has to be at the points where errors are cheapest to catch: the extracted requirement set, the entity-resolution review queue, any build whose dissent record is non-empty, and the final team. Everything between those points is a cheap, checkable loop, so it is automated, and the verifier rather than agent agreement decides what gets through it.
+
+Two further things would have to be true before more agency were earned: the held-out evaluation in requirement 33 would have to show stable, well-covered teams across runs, and the provenance validator would have to be demonstrably blocking bad output rather than nominally present. Until then, more autonomy would be an unverified claim.
+
+## Solution Mitigation
+
+Now for each of the LLM/RAG issues, you should give specific design patterns that we learned in class to address them.  I need a short explanation of why your solution is the right one.  **Make sure you refer back to the numbered issue from the previous section.**
+
+1. **Issue 1 (retrieval volume bias) — per-author retrieval cap plus coverage constraints in the optimizer.** A cap on how many publications any one author may contribute to the candidate set is the only point in the pipeline where this is fixable, because every later stage sees only what retrieval returned. Pairing it with competency-coverage constraints changes the objective from "find impressive people" to "cover the required work with as few people as possible," which is what requirements 18 and 19 actually ask for. Cost: none, it is a filter.
+2. **Issue 2 (vocabulary mismatch) — hybrid retrieval: deterministic field-derived queries unioned with a rewritten variant.** Querying with the solicitation's own keywords and program terms alongside a semantic rewrite covers both the lexical and the semantic path, and the union raises recall at the cost of one extra retrieval call. A single embedding query over bureaucratic prose is the weakest possible link here, and it is cheap to stop relying on it.
+3. **Issue 3 (similarity is not capability) — tool-use for all scoring, with similarity demoted to a recall device.** Similarity decides only who enters the candidate pool. Fitness is then computed in code from metrics, recency, quartile, and coverage. This is the right split because similarity genuinely is good at recall and genuinely cannot judge capability, and conflating the two is what produces teams of topically adjacent strangers.
+4. **Issue 4 (query-rewriting drift) — keep the rewrite as an additional variant, never a replacement, and log it visibly.** Union retrieval means a bad rewrite can only add noise, not remove the right answer, which converts a silent correctness failure into a tolerable precision cost. Showing the rewrite to the user also satisfies traceability under requirement 24. I prefer this to adding a verification model over the rewriter: that would add a call, add latency, and still be unverified.
+5. **Issue 5 (author disambiguation) — deterministic entity resolution with a human review queue, upstream of everything.** Resolution happens at ingest, not at query time, and ambiguous matches are quarantined rather than merged. This is the right place because the corruption is in the data, so no amount of agent review downstream can detect it — a confidently wrong h5 looks exactly like a correct one to the optimizer and the critic alike.
+6. **Issue 6 (arithmetic and weighted comparison) — move all computation out of the model into CP-SAT and code.** The model never computes, normalizes, or compares a score; it reasons over results it was handed. This directly answers requirements 21 and 22, and has the side benefit that the weighting becomes a configuration value a stakeholder can argue with instead of a hidden model preference.
+7. **Issue 7 (hallucinated metrics and citations) — schema-constrained output plus a deterministic provenance validator, with numbers templated from the store.** Every claim carries a (claim, source id, span) triple; code checks that the span exists verbatim and that every metric matches the database, and a mismatch blocks the output. This is the right mitigation because it is a test, not a request: asking a critic to notice a fabricated number works sometimes, whereas string comparison works every time. Cost is near zero since no model call is involved.
+8. **Issue 8 (context overflow, lost-in-the-middle) — the blackboard as external memory, plus answering chat from the stored run record.** Deliberation state lives in a file rather than in a growing conversation, so round three reads a compact artifact instead of a transcript. The chat phase retrieves the archived justification rather than recalling it, which is what keeps requirement 14 honest after compaction: the answer to "why this person" is looked up, not regenerated.
+9. **Issue 9 (position bias) — canonicalize candidate ordering before any model sees it.** Sorting the candidate list deterministically removes order as a source of run-to-run variation, which serves requirement 29 directly. It is a one-line fix for a bias that is otherwise invisible, and it is strictly better than instructing the model to ignore order.
+10. **Issue 10 (sycophancy, self-preference) — cross-family review with the critic holding no write authority, and a hard round cap.** The skeptic runs on a different model family than the builder, so it is not grading its own prose, and it cannot quietly edit the team into agreement — it can only post findings. The three-round cap also stops the drift toward mutual endorsement, since a loop that runs long enough will converge on agreement regardless of quality. Cross-family review is necessary but not sufficient on its own, which is why it is combined with anonymized drafts (Issue 19), falsification targets (Issue 20), and a verifier that makes the release decision.
+11. **Issue 11 (confidence versus abstention) — a deterministic abstention gate, not a prompted one.** Before any output is shown, code checks competency coverage, PI eligibility, and retrieval similarity against thresholds; failing any of them produces a structured "cannot build, here is what is missing" response. This is the right design because requirement 23 is exactly the behavior models are worst at volunteering, so it must be a gate rather than an instruction. The original failure mode — looping until exhaustion and giving up — is an accident, not a design.
+12. **Issue 12 (unbounded loops, call amplification) — bounded loops plus a budget guard enforced in the service layer.** Three rounds maximum, caps on calls and dollars, and an abort that explains itself. The limit belongs in the service layer rather than in a prompt because an agent asked to respect a budget cannot count its own tokens. Requirement 28 is about guaranteeing the ceiling, and good enough and affordable beats marginally better and unbounded.
+13. **Issue 13 (non-determinism from four sources) — address each source separately.** Temperature zero for sampling; a pinned embedding model and index version with cached retrieval keyed on (solicitation version, query hash); lexicographic tie-breaking in CP-SAT so equal-objective solutions do not alternate; and sequential rather than concurrent branches on the default path. Then measure, with self-consistency at k=3 and a consensus team where stability still falls short of requirement 29. The consensus is taken only over teams that already passed the verifier, so the vote improves stability without ever deciding correctness. This is the right approach because three of the four sources are not LLM behavior at all, and "set temperature to zero" would leave them untouched.
+14. **Issue 14 (prompt injection) — treat retrieved text as data, with read-only tool-mediated access and no agent writes.** Retrieved content enters prompts inside delimited, labeled blocks, agents hold only named read tools routed through the orchestrator, and no agent can write to a store. Requirement 10 therefore doubles as the containment boundary: the worst an injected instruction can achieve is a bad recommendation that the validator then has to get past.
+15. **Issue 15 (stale data) — carry the refresh date as a field and display it with every metric.** Freshness travels with the data instead of being something the model is expected to know, which is the only way it can be surfaced reliably. Cheap, and it turns an invisible error into a visible caveat.
+16. **Issue 16 (no ground truth, biased judge) — evaluate against held-out past solicitations on proxy measures, and never use a model as the only judge.** Coverage, overlap with the actual funded team, abstention correctness, and run-to-run stability are all measurable without knowing why a grant was funded. This is the honest form of requirement 33: the system is scored on properties we can observe, rather than on an outcome it cannot influence or see.
+17. **Issue 17 (over-trust of the extractor) — schema-constrained extraction with a human-in-the-loop confirmation step.** The extracted requirement set is shown to the user for correction before retrieval runs. This is the highest-leverage human checkpoint in the design: it costs one screen, happens once per build, and catches the one error class that no downstream component can detect, because all of them treat the extracted object as fact. Two independent extractions on different families, diffed in code, turn that screen from proofreading into a short list of disputed fields, each linked to its source span.
+18. **Issue 18 (anchoring on the first draft) — independent drafting.** The optimizer and the team builder draft from the same inputs and neither sees the other's result. Agreement between a solver and a language model that fail in different ways is real evidence, and disagreement goes straight into the dissent record. Showing the builder the optimizer's team would have turned it into an editor of someone else's answer. The cost is one extra drafting call, and requirement 42 checks whether it pays for itself.
+19. **Issue 19 (identity and self-preference bias) — anonymized, prose-free drafts.** Drafts reach the skeptic as `draft-a` and `draft-b` from a seeded shuffle, in one schema with no free text, so neither source nor writing style can be recognized. Prose is written only after the verifier picks a winner. Anonymizing labels alone is not enough when style gives the author away, so removing the style is what makes the anonymity real.
+20. **Issue 20 (review invites approval) — falsification targets and a verifier exit.** The skeptic is told what to break (weakest evidence, a removable member, a bad span, a likely misextraction), and each finding must name something code can check. The loop ends when the verifier passes a draft, never when the skeptic approves, and each round uses a fresh skeptic so it cannot be talked round by the transcript. A claim earns confidence by surviving attempts to break it, and only the attempts that can be checked are allowed to change the team.
+21. **Issue 21 (a gameable verifier) — held-out checks and planted errors.** Two checks never appear in any agent's prompt: the cited record must be linked to that faculty member in the graph, and a fresh-context judge on the other family scores each claim for support by its span. The planted-error suite then tests the validator itself in CI and in canary builds. A validator that has never been shown to block a planted error is only a claim, and this turns it into something measured.
+22. **Issue 22 (dissent disappears) — a dissent record kept with the team.** Unresolved findings, disagreements between the drafts, extractor disagreements, and abstentions are stored with reasons and confidence, shown in the UI, and exported. A non-empty record routes the build to human review. The disagreement is often the most useful output, because it points the reviewer at the one member or field that is actually in question.
+23. **Issue 23 (coverage judgments laundered through the optimizer) — a cited, arm's-length coverage judge.** Each (faculty, competency) entry is scored against a rubric in a fresh context that never sees a draft team, and an entry without a cited span counts as uncovered. The model judgment the solver depends on becomes traceable and spot-checkable instead of being hidden by the determinism that follows it.
+24. **Issue 24 (unmeasured gains) — same-budget baselines and flip rates.** The evaluation compares the pipeline against the optimizer alone and against a single agent with the same budget and majority voting, and reports how often critique rounds flip a draft from right to wrong versus wrong to right. The design commits in advance to removing deliberation if it does not win, which is the only way to tell whether extra agents are helping or just costing more.
+
+### Traceability
+
+| Reqs | Issues | Mitigation | Verified by |
+|:--|:--|:--|:--|
+| 18, 19, 22 | 1, 3 | Per-author cap; coverage constraints in CP-SAT | Distinct-author count in top-k; coverage on held-out set |
+| 17, 24 | 2, 4 | Hybrid union retrieval; rewrite logged, never substituted | Recall@k vs. single-query baseline; rewrite visible in UI |
+| 8, 21, 22, 25 | 5 | Ingest-time entity resolution; review queue | Spot-check resolved ids; review queue is non-empty |
+| 21, 22 | 6 | All scoring in code; configurable weights | Unit tests on scorer; weights in config, not prompt |
+| 24, 25, 26 | 7 | Claim/source/span triples; validator; templated numbers | Injected-mismatch test must block output |
+| 14, 26, 32 | 8 | Blackboard as external memory; chat from run record | Post-compaction question returns the archived reason |
+| 29, 30 | 9, 13 | Canonical ordering; temp 0; pinned index; solver tie-break; k=3 consensus | Five-run Jaccard >= 0.8; leader stable 4/5 |
+| 27, 30 | 10 | Cross-family critic; no write authority; 3-round cap | Model family logged per call; team diffs only from builder |
+| 23 | 11 | Deterministic abstention gate | Under-covered solicitation must abstain, not answer |
+| 7, 28 | 12 | Service-layer budget guard; bounded loops | Cap breach aborts with partial explanation |
+| 10 | 14 | Delimited retrieved text; read-only tools; no agent writes | Injection probe in a seeded abstract |
+| 6, 31 | 15 | Refresh date stored and displayed | Metric shown without a date is a UI bug |
+| 18, 33 | 16, 17 | Proxy-metric eval; human confirmation of extraction | `EVAL.md` run; confirmation step cannot be skipped |
+| 34, 36 | 17, 18 | Dual extraction diffed in code; optimizer and builder draft blind to each other | Builder prompt log contains no optimizer output; extractor diff shown in UI |
+| 27, 37 | 19 | Seeded neutral labels; prose-free draft schema | Skeptic prompts contain no source or model names; label map only in orchestrator log |
+| 38, 39 | 20 | Falsification targets; fresh skeptic per round; verifier exit | Loop-exit reason logged as verifier pass, never critic approval |
+| 24, 40 | 21 | Graph author-link check; held-out support judge; planted-error suite | Every plant blocked in CI and canary builds |
+| 15, 26, 41 | 22 | Dissent record archived, displayed, exported | Seeded disagreement appears in UI and export |
+| 18, 35 | 23 | Rubric coverage judge in fresh context; uncited entry = uncovered | Matrix entries without a span count as zero in the optimizer input |
+| 28, 33, 42 | 24 | Optimizer-only and same-budget single-agent baselines; flip rates | `EVAL.md` reports baselines and right-to-wrong vs. wrong-to-right flips |
+
+### Principles Alignment
+
+This table maps each of the *10 Principles for Reliable Multi-Agent Systems* to where the design implements it. The common thread is that agreement between agents is treated as weak evidence, and external checks as strong evidence.
+
+| # | Principle | How the design meets it | Reqs | Issues |
+|:-|:--------|:----------------------------|:-------|:-----|
+| 1 | Let deterministic validation decide | CP-SAT constraints, minimality check, provenance validator, and abstention gate are all code. The verifier, never a vote, picks the released team | 18, 19, 23, 25, 39 | 6, 7, 11 |
+| 2 | Draft independently | Two extractions on different families; optimizer and team builder draft without seeing each other | 34, 36 | 17, 18 |
+| 3 | Strip identities | Neutral seeded labels, prose-free draft schema, unattributed findings returned to the builder | 37 | 19 |
+| 4 | Personas, then real diversity | Skeptic and builder personas, plus two model families and a solver alongside an LLM, which fail in different ways | 27, 34, 36 | 10, 18 |
+| 5 | Falsify, don't review | Skeptic must name weakest evidence, a removable member, a bad span, and a likely misextraction, each checkable in code | 38 | 20 |
+| 6 | Separate judge from author | Cross-family skeptic; coverage judge and support judge in fresh contexts with no view of the drafts or the debate | 27, 35, 38, 40 | 10, 23 |
+| 7 | Hard-to-game verifier | Held-out author-link and support checks; planted-error suite; build harness cannot edit tests | 40 | 21 |
+| 8 | Trace every claim to evidence | (claim, source id, span) triples; cited extraction fields and coverage entries; numbers templated from the store; full run log | 24, 25, 32, 34, 35 | 7, 15 |
+| 9 | Preserve dissent, limit interaction | Three-round cap; fresh skeptic per round; critic may abstain; dissent record archived and shown | 28, 38, 41 | 12, 22 |
+| 10 | Measure honestly, humans at hinges | Same-budget and optimizer-only baselines, flip rates; humans at extraction, entity review, dissent, and the final team | 33, 41, 42 | 16, 24 |
+
+## Final Thoughts
+
+Hopefully, you can see that this exercise is something you do before invoking an agentic harness.  This is where you add value and earn your place in the future AI ecosystem.  Next steps we will review this architecture with a frontier level model and refine it.  Then we work with an agentic harness to build it!

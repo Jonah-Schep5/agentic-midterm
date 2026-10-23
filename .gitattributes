@@ -1,0 +1,2 @@
+data/vtgrants.sqlite filter=lfs diff=lfs merge=lfs -text
+data/vectors/*.pkl filter=lfs diff=lfs merge=lfs -text

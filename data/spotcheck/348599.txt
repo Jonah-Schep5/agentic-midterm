@@ -1,0 +1,6 @@
+grantsgov:348599  23-598  Historically Black Colleges and Universities - Excellence in Research
+agency=U.S. National Science Foundation  close=2026-10-20  method=heuristic
+  ! eligibility given only in text ('others'): verify VT is eligible
+excluded: 501 faculty (restricted to an institution type Virginia Tech is not: "may: 501)
+
+CSV: /mnt/d/School/ADSAI/agentic_midterm/data/matches/grantsgov_348599.csv   run_id: 44c3e6a8569c

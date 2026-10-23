@@ -1,0 +1,37 @@
+grantsgov:339594  22-586  Faculty Early Career Development Program (CAREER)
+agency=U.S. National Science Foundation  close=2027-07-28  method=heuristic
+  ! eligibility given only in text ('others'): verify VT is eligible
+  ! career-stage program open to any research topic: similarity is a weak signal here; review the full eligible list
+excluded: 439 faculty (career stage 'mid': 74, career stage 'instructional': 109, career stage 'senior': 115, career stage 'research': 38, career stage 'admin': 3, career stage 'postdoc': 92, already received NSF CAREER: 7, no publication/award evidence in database: 1)
+ 1. Hickman, Louis               Psychology             fit=20.6  sim=0.462
+      Closest evidence: "Developing Leadership Competencies for STEM Fields: The Case of Purdue Polytechnic Leadership Academy" (publication, 2019); "Using artificial intelligence to assess personal qualities in college admissions" (publication, 2023). Overlapping topics: leadership development, selection. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: NSF CAREER program
+ 2. Gulseven, Zehra              Psychology             fit=10.9  sim=0.433
+      Closest evidence: "A longitudinal study of prosocial behaviors predicting later academic performance in US Latine early adolescents" (publication, 2025); "The Protective Role of Early Prosocial Behaviours Against Young Turkish Children’s Later Internalizing and Externalizing Problems" (publication, 2022). Overlapping topics: performance, academic, early, role. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: NSF CAREER program
+ 3. Monarrez, Pedro M.           Geosciences            fit=9.0   sim=0.427
+      Closest evidence: "Collaborative Research: NSFGEO/NERC: After the cataclysm: cryptic degassing and delayed recovery in the wake of Large Igneous Province volcanism" (funded award, 2025); "Collaborative Research: Origination Selectivity for Body Size among Marine Animals since the Late Neoproterozoic" (funded award, 2026). Overlapping topics: policy, among. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: NSF CAREER program
+ 4. Vargas-Muniz, Jose M.        Biological Sciences    fit=8.5   sim=0.425
+      Closest evidence: "Queer- and trans-inclusive faculty hiring—A call for change" (publication, 2024); "Unconventional Cell Division Cycles from Marine-Derived Yeasts" (publication, 2019). Overlapping topics: faculty. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: NSF CAREER program
+ 5. Liu, Meimei                  Statistics             fit=7.7   sim=0.423
+      Closest evidence: "ATD: Inductive Spatiotemporal Graph Encoding for Interpretable and Transferable Deep Learning with Application in Human Dynamics" (funded award, 2021); "Advancing Nonparametric Online Inference: Optimal Uncertainty Quantification and Decision-Making for Streaming Data" (funded award, 2024). Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: NSF CAREER program
+ 6. Hudson, Chloe                Psychology             fit=7.2   sim=0.422
+      Closest evidence: "Latent Trajectories of Depressive Symptoms During a Transdiagnostic Partial Hospitalization Program" (publication, 2025); "Ready or Not: Examining Self-Reported Readiness for Behavior Change at Intake Assessment for Adults With an Eating Disorder" (publication, 2020). Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: NSF CAREER program
+ 7. Rudi, Johann                 Mathematics            fit=5.9   sim=0.418
+      Closest evidence: "CG-Kit: Code Generation Toolkit for performant and maintainable variants of source code applied to Flash-X hydrodynamics simulations" (publication, 2025); "Collaborative Research: Bridging short and long time scales in global plate tectonics through solver adaptivity" (funded award, 2024). Overlapping topics: through. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: NSF CAREER program
+ 8. Mevers, Emily E.             Chemistry              fit=5.0   sim=0.415
+      Closest evidence: "Research Tales from the Clardy Laboratory: Function-Driven Natural Product Discovery" (publication, 2020); "Innovation through Interactions" (funded award, 2023). Overlapping topics: through. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: NSF CAREER program
+ 9. Cisneros, Julia              Geosciences            fit=4.8   sim=0.415
+      Closest evidence: "A framework for addressing the lack of diversity in the Geosciences through evaluating the current structure of institutional efforts" (publication, 2022); "An actionable anti-racism plan for geoscience organizations" (publication, 2021). Overlapping topics: organizations, through. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: NSF CAREER program
+10. Agrawal, Sweta               School of Neuroscience fit=4.4   sim=0.413
+      Closest evidence: "Creating accessibility in academic negotiations" (publication, 2023); "Reconstruction of motor control circuits in adult Drosophila using automated transmission electron microscopy" (publication, 2021). Overlapping topics: academic. Score is embedding similarity only (no LLM review).
+      flags: career-stage rule applied: title: NSF CAREER program
+
+CSV: /mnt/d/School/ADSAI/agentic_midterm/data/matches/grantsgov_339594.csv   run_id: b208f5fbf539

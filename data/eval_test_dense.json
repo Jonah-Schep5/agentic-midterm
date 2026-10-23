@@ -1,0 +1,58 @@
+{
+ "model": "BAAI/bge-small-en-v1.5",
+ "split": "test",
+ "n_candidates_pool_median": 264,
+ "modes": {
+  "abstract": {
+   "n": 145,
+   "skipped": 5,
+   "recall@5": 0.903,
+   "recall@10": 0.959,
+   "recall@20": 0.986,
+   "mrr": 0.786,
+   "median_rank": 1,
+   "by_source": {
+    "nih": {
+     "n": 27,
+     "recall@5": 0.926,
+     "recall@10": 0.963,
+     "recall@20": 0.963
+    },
+    "nsf": {
+     "n": 118,
+     "recall@5": 0.898,
+     "recall@10": 0.958,
+     "recall@20": 0.992
+    }
+   }
+  },
+  "program": {
+   "n": 92,
+   "skipped": 58,
+   "recall@5": 0.5,
+   "recall@10": 0.641,
+   "recall@20": 0.75,
+   "mrr": 0.376,
+   "median_rank": 5,
+   "by_source": {
+    "nih": {
+     "n": 22,
+     "recall@5": 0.364,
+     "recall@10": 0.455,
+     "recall@20": 0.636
+    },
+    "nsf": {
+     "n": 70,
+     "recall@5": 0.543,
+     "recall@10": 0.7,
+     "recall@20": 0.786
+    }
+   }
+  }
+ },
+ "random_baseline": {
+  "recall@5": 0.019,
+  "recall@10": 0.038,
+  "recall@20": 0.076
+ }
+}

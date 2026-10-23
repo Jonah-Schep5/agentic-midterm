@@ -1,0 +1,28 @@
+grantsgov:341997  PD-22-7334  Mathematical Biology
+agency=U.S. National Science Foundation  close=2026-10-14  method=heuristic
+excluded: 118 faculty ('Postdoctoral Associate' not PI-eligible by default: 92, no publication/award evidence in database: 26)
+ 1. Norton, Anderson H.          Mathematics            fit=46.8  sim=0.541
+      Closest evidence: "Mathematics as a coordination of (Inter)actions" (publication, 2019); "Mathematical metaphors presuppose common logico-mathematical structures" (publication, 2021). Overlapping topics: mathematical, mathematics. Score is embedding similarity only (no LLM review).
+ 2. Childs, Lauren M.            Mathematics            fit=44.2  sim=0.533
+      Closest evidence: "RAISE: IHBEM: Mathematical Formulations of Human Behavior Change in Epidemic Models" (funded award, 2023); "COMPUTATIONAL AND MATHEMATICAL POPULATION DYNAMICS" (publication, 2023). Overlapping topics: mathematical. Score is embedding similarity only (no LLM review).
+ 3. Kraikivski, Pavel            Dean of Science        fit=43.8  sim=0.531
+      Closest evidence: "Case Studies in Systems Biology" (publication, 2021); "GraphSpace: Stimulating interdisciplinary collaborations in network biology" (publication, 2017). Overlapping topics: biology. Score is embedding similarity only (no LLM review).
+ 4. Van Mullekom, Jennifer H.    Statistics             fit=40.7  sim=0.522
+      Closest evidence: "The current landscape of academic statistical and data science collaboration units with examples" (publication, 2024); "The 4Es of effective statistical practice and data science partnerships: A primer for external organizations and academia" (publication, 2026). Score is embedding similarity only (no LLM review).
+ 5. Chen, Jing                   Biological Sciences    fit=39.7  sim=0.519
+      Closest evidence: "Mathematical modeling of mechanical and spatiotemporal processes in cellular functions" (funded award, 2020); "Advances and prospects for the Human BioMolecular Atlas Program (HuBMAP)" (publication, 2023). Overlapping topics: mathematical. Score is embedding similarity only (no LLM review).
+ 6. Crawford, Thomas D.          Chemistry              fit=39.6  sim=0.519
+      Closest evidence: "Nsf's inaugural software institutes: The science gateways community institute and the molecular sciences software institute" (publication, 2018); "RAPID: MolSSI COVID-19 Biomolecular Simulation Data and Algorithm Consortium" (funded award, 2020). Overlapping topics: sciences, rapid. Score is embedding similarity only (no LLM review).
+ 7. Ciupe, Mihaela S.            Mathematics            fit=39.4  sim=0.518
+      Closest evidence: "Collaborative Research: DMS/NIGMS 1: Identifiability investigation of Multi-scale Models of Infectious Diseases" (funded award, 2023); "Editorial: Integrative computational systems biology approaches in immunology and medicine" (publication, 2019). Overlapping topics: biology. Score is embedding similarity only (no LLM review).
+ 8. Embree, Mark P.              Mathematics            fit=38.8  sim=0.516
+      Closest evidence: "Algorithms for Large-Scale Nonlinear Eigenvalue Problems: Interpolation, Stability, Transient Dynamics" (funded award, 2017); "Polynomial preconditioned arnoldi with stability control" (publication, 2021). Score is embedding similarity only (no LLM review).
+ 9. Abaid, Nicole T.             Mathematics            fit=38.4  sim=0.515
+      Closest evidence: "Biodiversifying bioinspiration" (publication, 2018); "CAREER: Collective behavior in multi-agent systems with active sensing" (funded award, 2018). Score is embedding similarity only (no LLM review).
+10. Gel, Yulia                   Statistics             fit=37.9  sim=0.514
+      Closest evidence: "Collaborative Research: FDT-BioTech: Digital Twins with Statistical Topological Learning of Periodontal Diseases" (funded award, 2025); "Catalysing virtual collaboration: The experience of the remote TIES working groups" (publication, 2024). Score is embedding similarity only (no LLM review).
+suggested co-PI pairings:
+  Childs, Lauren M. + Johnson, Leah R. (Statistics): 1 joint publication(s); co-PI's own fit rank #25 (sim 0.490)
+  Childs, Lauren M. + Hawley, Dana M. (Biological Sciences): 1 joint publication(s); co-PI's own fit rank #50 (sim 0.477)
+
+CSV: /mnt/d/School/ADSAI/agentic_midterm/data/matches/grantsgov_341997.csv   run_id: 66fc48779a88

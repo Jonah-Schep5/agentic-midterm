@@ -1,0 +1,175 @@
+{
+ "meta": {
+  "total": 3
+ },
+ "results": [
+  {
+   "appl_id": 10935991,
+   "fiscal_year": 2024,
+   "project_num": "5R01GM152743-02",
+   "organization": {
+    "org_name": "VIRGINIA POLYTECHNIC INST AND ST UNIV",
+    "city": null,
+    "country": null,
+    "org_city": "BLACKSBURG",
+    "org_country": "UNITED STATES",
+    "org_state": "VA",
+    "org_state_name": null,
+    "dept_type": "BIOSTATISTICS & OTHER MATH SCI",
+    "fips_country_code": null,
+    "org_duns": [
+     "003137015"
+    ],
+    "org_ueis": [
+     "QDE5UHE5XD16"
+    ],
+    "primary_duns": "003137015",
+    "primary_uei": "QDE5UHE5XD16",
+    "org_fips": "US",
+    "org_ipf_code": "8968001",
+    "org_zipcode": "240616100",
+    "external_org_id": 8968001
+   },
+   "activity_code": "R01",
+   "award_amount": 278462,
+   "principal_investigators": [
+    {
+     "profile_id": 11121130,
+     "first_name": "Stanca",
+     "middle_name": "M.",
+     "last_name": "Ciupe",
+     "is_contact_pi": true,
+     "full_name": "Stanca M. Ciupe",
+     "title": "PROFESSOR"
+    }
+   ],
+   "agency_ic_admin": {
+    "code": "GM",
+    "abbreviation": "NIGMS",
+    "name": "National Institute of General Medical Sciences",
+    "admin_org_id": "12500024",
+    "admin_funding_url": ""
+   },
+   "project_start_date": "2023-09-27T00:00:00",
+   "project_end_date": "2026-07-31T00:00:00",
+   "opportunity_number": "PAR-23-003",
+   "core_project_num": "R01GM152743",
+   "pref_terms": "2019-nCoV;Animals;Biological;Birds;Case Study;Cessation of life;Collaborations;Collection;Communicable Diseases;Couples;Culicidae;Data;Data Collection;Data Set;Databases;Development;Disease;Disease Outbreaks;Disease Progression;Education;Educational workshop;Epidemiology;Experimental Designs;Frequencies;Goals;Grant;Health;Human;Immune system;Immunologic Markers;Incidence;Individual;Infection;Infectious Agent;Interdisciplinary Study;Intervention;Investigation;Length;Link;Mathematics;Measurement;Methods;Modeling;National Institute of General Medical Sciences;Noise;Parameter Estimation;Pathogenesis;Pharmacologic Substance;Play;Policies;Population;Probability;Process;Public Health;Quarantine;Recommendation;Reporting;Reproducibility;Reproducibility of Results;Research;Role;Sample Size;Selection Bias;Series;Societies;Source;Specific qualifier value;Statistical Models;Students;System;Techniques;Testing;Time;Uncertainty;Viral;Viral Load result;Viral Markers;Virus;Virus Diseases;Work;age related;curriculum development;data exchange;disease transmission;improved;infection rate;infectious disease model;influenza infection;interest;junior high school;mathematical methods;mathematical model;model development;multi-scale modeling;multidisciplinary;outcome prediction;outreach;pathogen;predictive modeling;programs;protein biomarkers;recruit;response;student training;synergism;transmission process;undergraduate student;vector;vector mosquito;vector transmission;wild bird",
+   "abstract_text": "The emergence and re-emergence of pathogens and their impact on society has reinforced the need for \nintegration and synergy across scientific fields and biological scales in order to advance understanding, \npredicting, and responding to pathogen spread. Multi-scale mathematical models that consider the timing \nand length of individual infections when modeling transmission into the population can aid \nrecommendations for optimal interventions. One shortcoming when evaluating data using multi-scale \nmodels comes from data scarcity in the expansion stages of the infection and transmission, the differences \nin data magnitude and frequency at each scale, together with the complexity of the models considered. To \ndetermine the source of combined biases in parameter estimation, we will use a combined empirical-theoretical approach for investigating structural and practical parameter identifiability of multi-scale models \nof infectious diseases that may inform optimal experimental design. The proposed research will facilitate a \nbetter understanding of the sources of uncertainty when fitting multi-scale models to multi-scale infectious \ndisease data, with a focus on Usutu and SARS-CoV-2 v",
+   "project_title": "Collaborative Research: DMS/NIGMS 1: Identifiability investigation of Multi-scale Models of Infectious Diseases",
+   "project_detail_url": "https://reporter.nih.gov/project-details/10935991"
+  },
+  {
+   "appl_id": 11146357,
+   "fiscal_year": 2025,
+   "project_num": "5R01GM152743-03",
+   "organization": {
+    "org_name": "VIRGINIA POLYTECHNIC INST AND ST UNIV",
+    "city": null,
+    "country": null,
+    "org_city": "BLACKSBURG",
+    "org_country": "UNITED STATES",
+    "org_state": "VA",
+    "org_state_name": null,
+    "dept_type": "BIOSTATISTICS & OTHER MATH SCI",
+    "fips_country_code": null,
+    "org_duns": [
+     "003137015"
+    ],
+    "org_ueis": [
+     "QDE5UHE5XD16"
+    ],
+    "primary_duns": "003137015",
+    "primary_uei": "QDE5UHE5XD16",
+    "org_fips": "US",
+    "org_ipf_code": "8968001",
+    "org_zipcode": "240616100",
+    "external_org_id": 8968001
+   },
+   "activity_code": "R01",
+   "award_amount": 137691,
+   "principal_investigators": [
+    {
+     "profile_id": 11121130,
+     "first_name": "Stanca",
+     "middle_name": "M.",
+     "last_name": "Ciupe",
+     "is_contact_pi": true,
+     "full_name": "Stanca M. Ciupe",
+     "title": "PROFESSOR"
+    }
+   ],
+   "agency_ic_admin": {
+    "code": "GM",
+    "abbreviation": "NIGMS",
+    "name": "National Institute of General Medical Sciences",
+    "admin_org_id": "12500024",
+    "admin_funding_url": ""
+   },
+   "project_start_date": "2023-09-27T00:00:00",
+   "project_end_date": "2027-07-31T00:00:00",
+   "opportunity_number": "PAR-23-003",
+   "core_project_num": "R01GM152743",
+   "pref_terms": "2019-nCoV;Animals;Biological;Birds;Case Study;Cessation of life;Collaborations;Collection;Communicable Diseases;Couples;Culicidae;Data;Data Collection;Data Set;Databases;Development;Disease;Disease Outbreaks;Disease Progression;Education;Educational workshop;Epidemiology;Experimental Designs;Frequencies;Goals;Grant;Health;Human;Immune system;Immunologic Markers;Incidence;Individual;Infection;Infectious Agent;Interdisciplinary Study;Intervention;Investigation;Length;Link;Mathematics;Measurement;Methods;Modeling;National Institute of General Medical Sciences;Noise;Parameter Estimation;Pathogenesis;Pharmacotherapy;Play;Policies;Population;Probability;Process;Public Health;Quarantine;Recommendation;Reporting;Reproducibility;Reproducibility of Results;Research;Role;Sample Size;Selection Bias;Series;Societies;Source;Specific qualifier value;Statistical Models;Students;System;Techniques;Testing;Time;Uncertainty;Viral;Viral Load result;Viral Markers;Virus;Virus Diseases;Work;age related;curriculum development;data exchange;disease transmission;improved;infection rate;infectious disease model;influenza infection;interest;junior high school;mathematical methods;mathematical model;model development;multi-scale modeling;multidisciplinary;outcome prediction;outreach;pathogen;predictive modeling;programs;protein biomarkers;recruit;response;student training;synergism;transmission process;undergraduate student;vector;vector mosquito;vector transmission;wild bird",
+   "abstract_text": "The emergence and re-emergence of pathogens and their impact on society has reinforced the need for \nintegration and synergy across scientific fields and biological scales in order to advance understanding, \npredicting, and responding to pathogen spread. Multi-scale mathematical models that consider the timing \nand length of individual infections when modeling transmission into the population can aid \nrecommendations for optimal interventions. One shortcoming when evaluating data using multi-scale \nmodels comes from data scarcity in the expansion stages of the infection and transmission, the differences \nin data magnitude and frequency at each scale, together with the complexity of the models considered. To \ndetermine the source of combined biases in parameter estimation, we will use a combined empirical-theoretical approach for investigating structural and practical parameter identifiability of multi-scale models \nof infectious diseases that may inform optimal experimental design. The proposed research will facilitate a \nbetter understanding of the sources of uncertainty when fitting multi-scale models to multi-scale infectious \ndisease data, with a focus on Usutu and SARS-CoV-2 v",
+   "project_title": "Collaborative Research: DMS/NIGMS 1: Identifiability investigation of Multi-scale Models of Infectious Diseases",
+   "project_detail_url": "https://reporter.nih.gov/project-details/11146357"
+  },
+  {
+   "appl_id": 10794480,
+   "fiscal_year": 2023,
+   "project_num": "1R01GM152743-01",
+   "organization": {
+    "org_name": "VIRGINIA POLYTECHNIC INST AND ST UNIV",
+    "city": null,
+    "country": null,
+    "org_city": "BLACKSBURG",
+    "org_country": "UNITED STATES",
+    "org_state": "VA",
+    "org_state_name": null,
+    "dept_type": "BIOSTATISTICS & OTHER MATH SCI",
+    "fips_country_code": null,
+    "org_duns": [
+     "003137015"
+    ],
+    "org_ueis": [
+     "QDE5UHE5XD16"
+    ],
+    "primary_duns": "003137015",
+    "primary_uei": "QDE5UHE5XD16",
+    "org_fips": "US",
+    "org_ipf_code": "8968001",
+    "org_zipcode": "240616100",
+    "external_org_id": 8968001
+   },
+   "activity_code": "R01",
+   "award_amount": 183401,
+   "principal_investigators": [
+    {
+     "profile_id": 11121130,
+     "first_name": "Stanca",
+     "middle_name": "M.",
+     "last_name": "Ciupe",
+     "is_contact_pi": true,
+     "full_name": "Stanca M. Ciupe",
+     "title": "PROFESSOR"
+    }
+   ],
+   "agency_ic_admin": {
+    "code": "GM",
+    "abbreviation": "NIGMS",
+    "name": "National Institute of General Medical Sciences",
+    "admin_org_id": "12500024",
+    "admin_funding_url": ""
+   },
+   "project_start_date": "2023-09-27T00:00:00",
+   "project_end_date": "2026-07-31T00:00:00",
+   "opportunity_number": "PAR-23-003",
+   "core_project_num": "R01GM152743",
+   "pref_terms": "2019-nCoV;Animals;Biological;Birds;Case Study;Cessation of life;Collaborations;Collection;Communicable Diseases;Couples;Culicidae;Data;Data Collection;Data Set;Databases;Development;Disease;Disease Outbreaks;Disease Progression;Education;Educational workshop;Epidemiology;Experimental Designs;Frequencies;Goals;Grant;Health;Human;Immune system;Immunologic Markers;Incidence;Individual;Infection;Infectious Agent;Interdisciplinary Study;Intervention;Investigation;Length;Link;Mathematics;Measurement;Methods;Modeling;National Institute of General Medical Sciences;Noise;Parameter Estimation;Pathogenesis;Pharmacologic Substance;Play;Policies;Population;Probability;Process;Public Health;Quarantine;Recommendation;Reporting;Reproducibility;Reproducibility of Results;Research;Role;Sample Size;Selection Bias;Series;Societies;Source;Specific qualifier value;Statistical Models;Students;System;Techniques;Testing;Time;Uncertainty;Viral;Viral Load result;Viral Markers;Virus;Virus Diseases;Work;age related;curriculum development;data exchange;disease transmission;improved;infection rate;infectious disease model;influenza infection;interest;junior high school;mathematical methods;mathematical model;model development;multi-scale modeling;multidisciplinary;outcome prediction;outreach;pathogen;predictive modeling;programs;protein biomarkers;recruit;response;student training;synergism;transmission process;undergraduate student;vector;vector mosquito;vector transmission;wild bird",
+   "abstract_text": "The emergence and re-emergence of pathogens and their impact on society has reinforced the need for \nintegration and synergy across scientific fields and biological scales in order to advance understanding, \npredicting, and responding to pathogen spread. Multi-scale mathematical models that consider the timing \nand length of individual infections when modeling transmission into the population can aid \nrecommendations for optimal interventions. One shortcoming when evaluating data using multi-scale \nmodels comes from data scarcity in the expansion stages of the infection and transmission, the differences \nin data magnitude and frequency at each scale, together with the complexity of the models considered. To \ndetermine the source of combined biases in parameter estimation, we will use a combined empirical-theoretical approach for investigating structural and practical parameter identifiability of multi-scale models \nof infectious diseases that may inform optimal experimental design. The proposed research will facilitate a \nbetter understanding of the sources of uncertainty when fitting multi-scale models to multi-scale infectious \ndisease data, with a focus on Usutu and SARS-CoV-2 v",
+   "project_title": "Collaborative Research: DMS/NIGMS 1: Identifiability investigation of Multi-scale Models of Infectious Diseases",
+   "project_detail_url": "https://reporter.nih.gov/project-details/10794480"
+  }
+ ]
+}

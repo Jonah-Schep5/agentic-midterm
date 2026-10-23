@@ -1,0 +1,58 @@
+{
+ "model": "arc:Qwen3-Embedding-4B+lsa-256",
+ "split": "test",
+ "n_candidates_pool_median": 264,
+ "modes": {
+  "abstract": {
+   "n": 145,
+   "skipped": 5,
+   "recall@5": 0.959,
+   "recall@10": 0.986,
+   "recall@20": 0.993,
+   "mrr": 0.854,
+   "median_rank": 1,
+   "by_source": {
+    "nih": {
+     "n": 27,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "recall@20": 1.0
+    },
+    "nsf": {
+     "n": 118,
+     "recall@5": 0.949,
+     "recall@10": 0.983,
+     "recall@20": 0.992
+    }
+   }
+  },
+  "program": {
+   "n": 92,
+   "skipped": 58,
+   "recall@5": 0.543,
+   "recall@10": 0.652,
+   "recall@20": 0.793,
+   "mrr": 0.37,
+   "median_rank": 5,
+   "by_source": {
+    "nih": {
+     "n": 22,
+     "recall@5": 0.364,
+     "recall@10": 0.545,
+     "recall@20": 0.682
+    },
+    "nsf": {
+     "n": 70,
+     "recall@5": 0.6,
+     "recall@10": 0.686,
+     "recall@20": 0.829
+    }
+   }
+  }
+ },
+ "random_baseline": {
+  "recall@5": 0.019,
+  "recall@10": 0.038,
+  "recall@20": 0.076
+ }
+}

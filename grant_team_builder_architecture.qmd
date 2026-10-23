@@ -1,0 +1,44 @@
+```{mermaid}
+%%| label: fig-team-builder
+%%| fig-cap: "The grant team-building pipeline: retrieval enriches the grant once, then the team builder and skeptic agents iterate on the blackboard before returning the final team to the user."
+%%| fig-width: 10
+
+sequenceDiagram
+    participant U as User
+    participant L as Landing page
+    participant C as Chatbot interface
+    participant A as ARC LLM rewriter
+    participant R as RAG (ChromaDB)
+    participant G as GraphRAG
+    participant O as Optimizer
+    participant T as Team builder agent
+    participant B as Blackboard
+    participant S as Skeptic agent
+
+    Note over U,C: Grant selection
+    U->>L: filter and select grant
+    L->>C: selected grant
+    U->>C: click Build Agent
+
+    Note over C,G: Enrichment and retrieval (once)
+    C->>A: grant information
+    A->>R: rewritten prompt + keywords
+    R->>G: similar publications and authors
+    G->>O: metrics (H5, position)
+    G->>T: metrics + co-authors, citing faculty
+
+    Note over O,T: Team selection
+    O->>T: optimized team + leader
+    T->>T: query_publication (review abstracts)
+
+    loop Review, max 3 rounds
+        T->>B: team + justifications
+        B->>S: proposed team
+        S->>B: suggestions (size, overskilled, weak justifications)
+        B->>T: suggestions
+    end
+
+    T->>C: final team + justification
+    C->>U: display team
+    U->>C: chat about the team
+```

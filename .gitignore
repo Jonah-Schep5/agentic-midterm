@@ -1,0 +1,21 @@
+# secrets: copy .env.example to .env on each machine
+.env
+
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.Rhistory
+*.crdownload
+
+# installers that are not part of the project
+*.deb
+*.deb.*
+
+# data: the database, vectors and solicitation stores are committed (large files via Git LFS);
+# the raw HTTP cache is only needed to re-harvest, and SQLite temp files are per-machine
+data/http_cache/
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.log

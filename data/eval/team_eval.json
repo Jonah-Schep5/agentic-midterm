@@ -1,0 +1,1979 @@
+{
+ "split": "test",
+ "cases": 17,
+ "arms": {
+  "optimizer_only": {
+   "n_positive": 12,
+   "n_negative": 5,
+   "answered_rate_positive": 0.4167,
+   "abstain_rate_negative": 0.4,
+   "recall_funded_mean": 0.2639,
+   "jaccard_funded_mean": 0.2222,
+   "funded_in_pool_mean": 0.9306,
+   "team_size_mean": 2.2,
+   "cost_usd_total": 0.0,
+   "llm_calls_total": 0
+  },
+  "full": {
+   "n_positive": 12,
+   "n_negative": 5,
+   "answered_rate_positive": 0.4167,
+   "abstain_rate_negative": 0.4,
+   "recall_funded_mean": 0.2639,
+   "jaccard_funded_mean": 0.2222,
+   "funded_in_pool_mean": 0.9306,
+   "team_size_mean": 2.2,
+   "cost_usd_total": 0.0,
+   "llm_calls_total": 0
+  },
+  "single_agent_vote": {
+   "skipped": "no LLM configured"
+  }
+ },
+ "llm_available": false,
+ "flip_rates": {},
+ "stability": {
+  "cases": [
+   {
+    "number": "eval:nih:R21AI200038",
+    "min_pairwise_jaccard": 1.0,
+    "mean_pairwise_jaccard": 1.0,
+    "leader_agreement": 5,
+    "runs": 5,
+    "meets_R29": true
+   },
+   {
+    "number": "eval:nih:R21HD097942",
+    "min_pairwise_jaccard": 1.0,
+    "mean_pairwise_jaccard": 1.0,
+    "leader_agreement": 5,
+    "runs": 5,
+    "meets_R29": true
+   },
+   {
+    "number": "eval:nsf:1600653",
+    "min_pairwise_jaccard": 1.0,
+    "mean_pairwise_jaccard": 1.0,
+    "leader_agreement": 5,
+    "runs": 5,
+    "meets_R29": true
+   }
+  ],
+  "all_meet_R29": true
+ },
+ "deliberation_decision": {
+  "gain_recall": 0.0,
+  "noise_threshold": 0.0,
+  "keep_deliberation": null,
+  "basis": "not decided: no LLM configured, so the 'full' arm ran deterministic stand-ins only"
+ },
+ "rows": {
+  "optimizer_only": [
+   {
+    "number": "eval:nih:R21AI200038",
+    "kind": "positive",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-3177b5b113",
+     "F-5d086e44e2",
+     "F-942835b23e"
+    ],
+    "leader": "F-5d086e44e2",
+    "funded": [
+     "F-5d086e44e2",
+     "F-fa552bce92"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "optimizer"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-3177b5b113",
+          "evidence": [
+           {
+            "competency_id": "c5",
+            "record_id": "scopus:2-s2.0-85140860327",
+            "span": "Surface waves and crustal structure on Mars"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-5d086e44e2",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "nsf:1417726",
+            "span": "On Type-4 Pilus Genetics and the Motor ATPase PilB"
+           },
+           {
+            "competency_id": "c2",
+            "record_id": "scopus:2-s2.0-85102278080",
+            "span": "The bacterial type IV pilus (T4P) is a prominent virulence factor in many significant human pathogens, some of which have become increasingly antibiotic resistant."
+           },
+           {
+            "competency_id": "c3",
+            "record_id": "scopus:2-s2.0-85102278080",
+            "span": "type IV pili (T4P)"
+           },
+           {
+            "competency_id": "c6",
+            "record_id": "scopus:2-s2.0-105007514266",
+            "span": "Targeting virulence factors, such as the type IV pilus construction enzyme PilB, is a strategy of treatment."
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-942835b23e",
+          "evidence": [
+           {
+            "competency_id": "c4",
+            "record_id": "nsf:1557841",
+            "span": "It is essential for bacterial survival, and has a remarkably conserved structure throughout diverse bacterial groups."
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-3177b5b113",
+         "F-5d086e44e2",
+         "F-942835b23e"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0,
+    "recall": 0.5,
+    "jaccard": 0.25,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nih:R21HD097942",
+    "kind": "positive",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-409d230508",
+     "F-de6951cfad"
+    ],
+    "leader": "F-de6951cfad",
+    "funded": [
+     "F-409d230508",
+     "F-de6951cfad"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "optimizer"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-409d230508",
+          "evidence": [
+           {
+            "competency_id": "c2",
+            "record_id": "scopus:2-s2.0-85018455751",
+            "span": "Cognitive Neuroscience;"
+           },
+           {
+            "competency_id": "c6",
+            "record_id": "nih:R00MH083945",
+            "span": "The dynamics of item and context memory in the medial temporal lobe"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-de6951cfad",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "nih:R03HD091644",
+            "span": "Development of Inhibitory Control during Infancy"
+           },
+           {
+            "competency_id": "c3",
+            "record_id": "nih:R03HD091644",
+            "span": "Development of Inhibitory Control during Infancy"
+           },
+           {
+            "competency_id": "c4",
+            "record_id": "scopus:2-s2.0-84978698615",
+            "span": "Changes in frontal EEG coherence across infancy predict cognitive abilities at age 3: The mediating role of attentional control"
+           },
+           {
+            "competency_id": "c5",
+            "record_id": "nih:R03HD091644",
+            "span": "Development of Inhibitory Control during Infancy"
+           },
+           {
+            "competency_id": "c6",
+            "record_id": "scopus:2-s2.0-84931566635",
+            "span": "Episodic memory and future thinking during early childhood: Linking the past and future"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-409d230508",
+         "F-de6951cfad"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0,
+    "recall": 1.0,
+    "jaccard": 1.0,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1600653",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-09738a6867",
+     "F-57c0b0fb69"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1720321",
+    "kind": "positive",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-4827ec09c5",
+     "F-d785bb3a3e"
+    ],
+    "leader": "F-4827ec09c5",
+    "funded": [
+     "F-4827ec09c5",
+     "F-8ea4f6a1fa",
+     "F-d785bb3a3e"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "optimizer"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-4827ec09c5",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "scopus:2-s2.0-84984876909",
+            "span": "Yukawa unification in heterotic string theory"
+           },
+           {
+            "competency_id": "c2",
+            "record_id": "nsf:1417316",
+            "span": "The PI plans to host an interdisciplinary workshop on computational algebraic geometry and string compactification at his home institution, to help develop links between these two different fields."
+           },
+           {
+            "competency_id": "c5",
+            "record_id": "nsf:1733639",
+            "span": "A Symposium on Challenges at the Interface of String Phenomenology and Geometry"
+           },
+           {
+            "competency_id": "c6",
+            "record_id": "nsf:1417316",
+            "span": "String Theory, Geometry and Particle Physics"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-d785bb3a3e",
+          "evidence": [
+           {
+            "competency_id": "c2",
+            "record_id": "nsf:1417410",
+            "span": "Research in Geometry, String Compactifications, and Mathematical String Theory"
+           },
+           {
+            "competency_id": "c3",
+            "record_id": "scopus:2-s2.0-85006700595",
+            "span": "Bagger-Witten line bundles on moduli spaces of elliptic curves"
+           },
+           {
+            "competency_id": "c4",
+            "record_id": "scopus:2-s2.0-84991787646",
+            "span": "Quantum Sheaf Cohomology on Grassmannians"
+           },
+           {
+            "competency_id": "c6",
+            "record_id": "nsf:1417410",
+            "span": "Particle Physics/Theory"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-4827ec09c5",
+         "F-d785bb3a3e"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0,
+    "recall": 0.6666666666666666,
+    "jaccard": 0.6666666666666666,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1732144",
+    "kind": "positive",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-10fd7f5e61",
+     "F-21e73bf496",
+     "F-4827ec09c5"
+    ],
+    "leader": "F-21e73bf496",
+    "funded": [
+     "F-4827ec09c5",
+     "F-8ea4f6a1fa"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "optimizer"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-10fd7f5e61",
+          "evidence": [
+           {
+            "competency_id": "c4",
+            "record_id": "scopus:2-s2.0-84962858074",
+            "span": "The Mira-Titan universe: Precision predictions for dark energy surveys"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-21e73bf496",
+          "evidence": [
+           {
+            "competency_id": "c3",
+            "record_id": "nsf:1444969",
+            "span": "Particle Astrophysics/Cosmic P, NUCLEAR THEORY, Nuclear & Hadron Quantum Chrom, HEP-High Energy Physics"
+           },
+           {
+            "competency_id": "c5",
+            "record_id": "nsf:1352106",
+            "span": "CAREER: Neutrino Interactions in Matter"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-4827ec09c5",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "nsf:1733639",
+            "span": "A Symposium on Challenges at the Interface of String Phenomenology and Geometry"
+           },
+           {
+            "competency_id": "c2",
+            "record_id": "nsf:1417316",
+            "span": "String Theory, Geometry and Particle Physics"
+           },
+           {
+            "competency_id": "c3",
+            "record_id": "nsf:1417316",
+            "span": "String Theory, Geometry and Particle Physics"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-10fd7f5e61",
+         "F-21e73bf496",
+         "F-4827ec09c5"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0,
+    "recall": 0.5,
+    "jaccard": 0.25,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1733639",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-4827ec09c5",
+     "F-8ea4f6a1fa"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1745810",
+    "kind": "positive",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-c7d7994e68"
+    ],
+    "leader": "F-c7d7994e68",
+    "funded": [
+     "F-b187ea16e4",
+     "F-c7d7994e68"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "optimizer"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-c7d7994e68",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "scopus:2-s2.0-85000580169",
+            "span": "quantum communication;"
+           },
+           {
+            "competency_id": "c2",
+            "record_id": "scopus:2-s2.0-85000580169",
+            "span": "quantum information processing;"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-c7d7994e68"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0,
+    "recall": 0.5,
+    "jaccard": 0.5,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1753639",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-067b476bd4",
+     "F-109e48673c"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 0.5
+   },
+   {
+    "number": "eval:nsf:1819110",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-4f181092ff",
+     "F-78cbd077f8",
+     "F-a3cb86aa8a"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1905527",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-f90767fa87",
+     "F-fa552bce92"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1923221",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-4f181092ff",
+     "F-a3cb86aa8a",
+     "F-a9ace2ef2d"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 0.6666666666666666
+   },
+   {
+    "number": "eval:nsf:1936726",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-b187ea16e4",
+     "F-c7d7994e68"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:neg-0",
+    "kind": "negative",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-0d24bc94c9",
+     "F-2c7b9e7993",
+     "F-8d7357daa2",
+     "F-99703400b9"
+    ],
+    "leader": "F-8d7357daa2",
+    "funded": [],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "optimizer"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-0d24bc94c9",
+          "evidence": [
+           {
+            "competency_id": "c6",
+            "record_id": "scopus:2-s2.0-85013937431",
+            "span": "The Role of Holocene Relative Sea-Level Change in Preserving Records of Subduction Zone Earthquakes"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-2c7b9e7993",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "scopus:2-s2.0-105014614270",
+            "span": "Under the premise of ensuring the secure transmission rate for users, the computation offloading volume, the edge computing resource allocation, beamforming at the receiver, and reflection coefficient matrix at the active RIS are jointly optimized."
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-8d7357daa2",
+          "evidence": [
+           {
+            "competency_id": "c2",
+            "record_id": "scopus:2-s2.0-85093922193",
+            "span": "Transfer entropy analysis of interactions between bats using position and echolocation data"
+           },
+           {
+            "competency_id": "c3",
+            "record_id": "scopus:2-s2.0-85106298734",
+            "span": "Eavesdropping like a bat: Towards fusing active and passive sonar for a case study in simultaneous localization and mapping"
+           },
+           {
+            "competency_id": "c4",
+            "record_id": "scopus:2-s2.0-85076490737",
+            "span": "Multiple-scale analysis of a novel piezoelectric energy harvester with a tunable potential function"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-99703400b9",
+          "evidence": [
+           {
+            "competency_id": "c5",
+            "record_id": "scopus:2-s2.0-85019548074",
+            "span": "Outcome measures for clinical trials in down syndrome"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-0d24bc94c9",
+         "F-2c7b9e7993",
+         "F-8d7357daa2",
+         "F-99703400b9"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0
+   },
+   {
+    "number": "eval:neg-1",
+    "kind": "negative",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-00c4e6b59a",
+     "F-0d24bc94c9",
+     "F-32498bf87c"
+    ],
+    "leader": "F-0d24bc94c9",
+    "funded": [],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "optimizer"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-00c4e6b59a",
+          "evidence": [
+           {
+            "competency_id": "c2",
+            "record_id": "scopus:2-s2.0-105001091407",
+            "span": "The Ashley and Patterson (1986) test for serial independence in daily stock returns, revisited"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-0d24bc94c9",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "nsf:2419504",
+            "span": "NSFGEO-NERC Collaborative Research: Paleogeodesy at The Alaska-Aleutian Subduction Zone -- Reconstructing Earthquake Deformation and Rupture Boundaries in Time and Space"
+           },
+           {
+            "competency_id": "c3",
+            "record_id": "nsf:2419504",
+            "span": "Despite the AASZ experiencing a series of significant earthquakes in the 20th century, this is only a brief observational window, and the documented events may not represent the full potential of the subduction zone in the future."
+           },
+           {
+            "competency_id": "c6",
+            "record_id": "scopus:2-s2.0-85107052443",
+            "span": "Pacific Northwest;"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-32498bf87c",
+          "evidence": [
+           {
+            "competency_id": "c3",
+            "record_id": "scopus:2-s2.0-85206935154",
+            "span": "Preliminary Observations of the 5 April 2024 Mw 4.8 New Jersey Earthquake"
+           },
+           {
+            "competency_id": "c4",
+            "record_id": "scopus:2-s2.0-85216069481",
+            "span": "Comment on \u201cThe 1886 Charleston, South Carolina, Earthquake: Relic Railroad Offset Reveals Rupture\u201d by Roger Bilham and Susan E."
+           },
+           {
+            "competency_id": "c5",
+            "record_id": "scopus:2-s2.0-85111984616",
+            "span": "A response spectral ratio model to account for amplification and attenuation effects in the atlantic and gulf coastal plain"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-00c4e6b59a",
+         "F-0d24bc94c9",
+         "F-32498bf87c"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0
+   },
+   {
+    "number": "eval:neg-2",
+    "kind": "negative",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-2c7b9e7993",
+     "F-3177b5b113",
+     "F-96b49f75dc"
+    ],
+    "leader": "F-3177b5b113",
+    "funded": [],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "optimizer"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-2c7b9e7993",
+          "evidence": [
+           {
+            "competency_id": "c2",
+            "record_id": "scopus:2-s2.0-84975247115",
+            "span": "Thermal-Mechanical Fatigue Prediction of Aluminum Cylinder Head with Integrated Exhaust Manifold of a Turbo Charged Gasoline Engine"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-3177b5b113",
+          "evidence": [
+           {
+            "competency_id": "c3",
+            "record_id": "scopus:2-s2.0-84973879785",
+            "span": "Reconciling laboratory and observational models of mantle rheology in geodynamic modelling"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-96b49f75dc",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "scopus:2-s2.0-84938293268",
+            "span": "Fracture failure in crack interaction of asphalt binder by using a phase field approach"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-2c7b9e7993",
+         "F-3177b5b113",
+         "F-96b49f75dc"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0
+   },
+   {
+    "number": "eval:N00173-24-S-BA01",
+    "kind": "negative",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0
+   },
+   {
+    "number": "eval:W911NF26S0105",
+    "kind": "negative",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0
+   }
+  ],
+  "full": [
+   {
+    "number": "eval:nih:R21AI200038",
+    "kind": "positive",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-3177b5b113",
+     "F-5d086e44e2",
+     "F-942835b23e"
+    ],
+    "leader": "F-5d086e44e2",
+    "funded": [
+     "F-5d086e44e2",
+     "F-fa552bce92"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "optimizer",
+       "draft-b": "greedy"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-3177b5b113",
+          "evidence": [
+           {
+            "competency_id": "c5",
+            "record_id": "scopus:2-s2.0-85140860327",
+            "span": "Surface waves and crustal structure on Mars"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-5d086e44e2",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "nsf:1417726",
+            "span": "On Type-4 Pilus Genetics and the Motor ATPase PilB"
+           },
+           {
+            "competency_id": "c2",
+            "record_id": "scopus:2-s2.0-85102278080",
+            "span": "The bacterial type IV pilus (T4P) is a prominent virulence factor in many significant human pathogens, some of which have become increasingly antibiotic resistant."
+           },
+           {
+            "competency_id": "c3",
+            "record_id": "scopus:2-s2.0-85102278080",
+            "span": "type IV pili (T4P)"
+           },
+           {
+            "competency_id": "c6",
+            "record_id": "scopus:2-s2.0-105007514266",
+            "span": "Targeting virulence factors, such as the type IV pilus construction enzyme PilB, is a strategy of treatment."
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-942835b23e",
+          "evidence": [
+           {
+            "competency_id": "c4",
+            "record_id": "nsf:1557841",
+            "span": "It is essential for bacterial survival, and has a remarkably conserved structure throughout diverse bacterial groups."
+           }
+          ]
+         }
+        ]
+       },
+       "draft-b": {
+        "members": [
+         {
+          "faculty_id": "F-3177b5b113",
+          "evidence": []
+         },
+         {
+          "faculty_id": "F-5d086e44e2",
+          "evidence": []
+         },
+         {
+          "faculty_id": "F-942835b23e",
+          "evidence": []
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-3177b5b113",
+         "F-5d086e44e2",
+         "F-942835b23e"
+        ],
+        "passed": true,
+        "reasons": []
+       },
+       {
+        "label": "draft-b",
+        "team": [
+         "F-3177b5b113",
+         "F-5d086e44e2",
+         "F-942835b23e"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0,
+    "recall": 0.5,
+    "jaccard": 0.25,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nih:R21HD097942",
+    "kind": "positive",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-409d230508",
+     "F-de6951cfad"
+    ],
+    "leader": "F-de6951cfad",
+    "funded": [
+     "F-409d230508",
+     "F-de6951cfad"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "optimizer",
+       "draft-b": "greedy"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-409d230508",
+          "evidence": [
+           {
+            "competency_id": "c2",
+            "record_id": "scopus:2-s2.0-85018455751",
+            "span": "Cognitive Neuroscience;"
+           },
+           {
+            "competency_id": "c6",
+            "record_id": "nih:R00MH083945",
+            "span": "The dynamics of item and context memory in the medial temporal lobe"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-de6951cfad",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "nih:R03HD091644",
+            "span": "Development of Inhibitory Control during Infancy"
+           },
+           {
+            "competency_id": "c3",
+            "record_id": "nih:R03HD091644",
+            "span": "Development of Inhibitory Control during Infancy"
+           },
+           {
+            "competency_id": "c4",
+            "record_id": "scopus:2-s2.0-84978698615",
+            "span": "Changes in frontal EEG coherence across infancy predict cognitive abilities at age 3: The mediating role of attentional control"
+           },
+           {
+            "competency_id": "c5",
+            "record_id": "nih:R03HD091644",
+            "span": "Development of Inhibitory Control during Infancy"
+           },
+           {
+            "competency_id": "c6",
+            "record_id": "scopus:2-s2.0-84931566635",
+            "span": "Episodic memory and future thinking during early childhood: Linking the past and future"
+           }
+          ]
+         }
+        ]
+       },
+       "draft-b": {
+        "members": [
+         {
+          "faculty_id": "F-409d230508",
+          "evidence": []
+         },
+         {
+          "faculty_id": "F-de6951cfad",
+          "evidence": []
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-409d230508",
+         "F-de6951cfad"
+        ],
+        "passed": true,
+        "reasons": []
+       },
+       {
+        "label": "draft-b",
+        "team": [
+         "F-409d230508",
+         "F-de6951cfad"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0,
+    "recall": 1.0,
+    "jaccard": 1.0,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1600653",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-09738a6867",
+     "F-57c0b0fb69"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1720321",
+    "kind": "positive",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-4827ec09c5",
+     "F-d785bb3a3e"
+    ],
+    "leader": "F-4827ec09c5",
+    "funded": [
+     "F-4827ec09c5",
+     "F-8ea4f6a1fa",
+     "F-d785bb3a3e"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "optimizer",
+       "draft-b": "greedy"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-4827ec09c5",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "scopus:2-s2.0-84984876909",
+            "span": "Yukawa unification in heterotic string theory"
+           },
+           {
+            "competency_id": "c2",
+            "record_id": "nsf:1417316",
+            "span": "The PI plans to host an interdisciplinary workshop on computational algebraic geometry and string compactification at his home institution, to help develop links between these two different fields."
+           },
+           {
+            "competency_id": "c5",
+            "record_id": "nsf:1733639",
+            "span": "A Symposium on Challenges at the Interface of String Phenomenology and Geometry"
+           },
+           {
+            "competency_id": "c6",
+            "record_id": "nsf:1417316",
+            "span": "String Theory, Geometry and Particle Physics"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-d785bb3a3e",
+          "evidence": [
+           {
+            "competency_id": "c2",
+            "record_id": "nsf:1417410",
+            "span": "Research in Geometry, String Compactifications, and Mathematical String Theory"
+           },
+           {
+            "competency_id": "c3",
+            "record_id": "scopus:2-s2.0-85006700595",
+            "span": "Bagger-Witten line bundles on moduli spaces of elliptic curves"
+           },
+           {
+            "competency_id": "c4",
+            "record_id": "scopus:2-s2.0-84991787646",
+            "span": "Quantum Sheaf Cohomology on Grassmannians"
+           },
+           {
+            "competency_id": "c6",
+            "record_id": "nsf:1417410",
+            "span": "Particle Physics/Theory"
+           }
+          ]
+         }
+        ]
+       },
+       "draft-b": {
+        "members": [
+         {
+          "faculty_id": "F-4827ec09c5",
+          "evidence": []
+         },
+         {
+          "faculty_id": "F-d785bb3a3e",
+          "evidence": []
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-4827ec09c5",
+         "F-d785bb3a3e"
+        ],
+        "passed": true,
+        "reasons": []
+       },
+       {
+        "label": "draft-b",
+        "team": [
+         "F-4827ec09c5",
+         "F-d785bb3a3e"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0,
+    "recall": 0.6666666666666666,
+    "jaccard": 0.6666666666666666,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1732144",
+    "kind": "positive",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-10fd7f5e61",
+     "F-21e73bf496",
+     "F-4827ec09c5"
+    ],
+    "leader": "F-21e73bf496",
+    "funded": [
+     "F-4827ec09c5",
+     "F-8ea4f6a1fa"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "optimizer",
+       "draft-b": "greedy"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-10fd7f5e61",
+          "evidence": [
+           {
+            "competency_id": "c4",
+            "record_id": "scopus:2-s2.0-84962858074",
+            "span": "The Mira-Titan universe: Precision predictions for dark energy surveys"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-21e73bf496",
+          "evidence": [
+           {
+            "competency_id": "c3",
+            "record_id": "nsf:1444969",
+            "span": "Particle Astrophysics/Cosmic P, NUCLEAR THEORY, Nuclear & Hadron Quantum Chrom, HEP-High Energy Physics"
+           },
+           {
+            "competency_id": "c5",
+            "record_id": "nsf:1352106",
+            "span": "CAREER: Neutrino Interactions in Matter"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-4827ec09c5",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "nsf:1733639",
+            "span": "A Symposium on Challenges at the Interface of String Phenomenology and Geometry"
+           },
+           {
+            "competency_id": "c2",
+            "record_id": "nsf:1417316",
+            "span": "String Theory, Geometry and Particle Physics"
+           },
+           {
+            "competency_id": "c3",
+            "record_id": "nsf:1417316",
+            "span": "String Theory, Geometry and Particle Physics"
+           }
+          ]
+         }
+        ]
+       },
+       "draft-b": {
+        "members": [
+         {
+          "faculty_id": "F-10fd7f5e61",
+          "evidence": []
+         },
+         {
+          "faculty_id": "F-21e73bf496",
+          "evidence": []
+         },
+         {
+          "faculty_id": "F-4827ec09c5",
+          "evidence": []
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-10fd7f5e61",
+         "F-21e73bf496",
+         "F-4827ec09c5"
+        ],
+        "passed": true,
+        "reasons": []
+       },
+       {
+        "label": "draft-b",
+        "team": [
+         "F-10fd7f5e61",
+         "F-21e73bf496",
+         "F-4827ec09c5"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0,
+    "recall": 0.5,
+    "jaccard": 0.25,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1733639",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-4827ec09c5",
+     "F-8ea4f6a1fa"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1745810",
+    "kind": "positive",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-c7d7994e68"
+    ],
+    "leader": "F-c7d7994e68",
+    "funded": [
+     "F-b187ea16e4",
+     "F-c7d7994e68"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "optimizer",
+       "draft-b": "greedy"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-c7d7994e68",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "scopus:2-s2.0-85000580169",
+            "span": "quantum communication;"
+           },
+           {
+            "competency_id": "c2",
+            "record_id": "scopus:2-s2.0-85000580169",
+            "span": "quantum information processing;"
+           }
+          ]
+         }
+        ]
+       },
+       "draft-b": {
+        "members": [
+         {
+          "faculty_id": "F-c7d7994e68",
+          "evidence": []
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-c7d7994e68"
+        ],
+        "passed": true,
+        "reasons": []
+       },
+       {
+        "label": "draft-b",
+        "team": [
+         "F-c7d7994e68"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0,
+    "recall": 0.5,
+    "jaccard": 0.5,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1753639",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-067b476bd4",
+     "F-109e48673c"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 0.5
+   },
+   {
+    "number": "eval:nsf:1819110",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-4f181092ff",
+     "F-78cbd077f8",
+     "F-a3cb86aa8a"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1905527",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-f90767fa87",
+     "F-fa552bce92"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:nsf:1923221",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-4f181092ff",
+     "F-a3cb86aa8a",
+     "F-a9ace2ef2d"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 0.6666666666666666
+   },
+   {
+    "number": "eval:nsf:1936726",
+    "kind": "positive",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [
+     "F-b187ea16e4",
+     "F-c7d7994e68"
+    ],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0,
+    "recall": 0.0,
+    "jaccard": 0.0,
+    "funded_in_pool": 1.0
+   },
+   {
+    "number": "eval:neg-0",
+    "kind": "negative",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-0d24bc94c9",
+     "F-2c7b9e7993",
+     "F-8d7357daa2",
+     "F-99703400b9"
+    ],
+    "leader": "F-8d7357daa2",
+    "funded": [],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "greedy",
+       "draft-b": "optimizer"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-0d24bc94c9",
+          "evidence": []
+         },
+         {
+          "faculty_id": "F-2c7b9e7993",
+          "evidence": []
+         },
+         {
+          "faculty_id": "F-8d7357daa2",
+          "evidence": []
+         },
+         {
+          "faculty_id": "F-99703400b9",
+          "evidence": []
+         }
+        ]
+       },
+       "draft-b": {
+        "members": [
+         {
+          "faculty_id": "F-0d24bc94c9",
+          "evidence": [
+           {
+            "competency_id": "c6",
+            "record_id": "scopus:2-s2.0-85013937431",
+            "span": "The Role of Holocene Relative Sea-Level Change in Preserving Records of Subduction Zone Earthquakes"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-2c7b9e7993",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "scopus:2-s2.0-105014614270",
+            "span": "Under the premise of ensuring the secure transmission rate for users, the computation offloading volume, the edge computing resource allocation, beamforming at the receiver, and reflection coefficient matrix at the active RIS are jointly optimized."
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-8d7357daa2",
+          "evidence": [
+           {
+            "competency_id": "c2",
+            "record_id": "scopus:2-s2.0-85093922193",
+            "span": "Transfer entropy analysis of interactions between bats using position and echolocation data"
+           },
+           {
+            "competency_id": "c3",
+            "record_id": "scopus:2-s2.0-85106298734",
+            "span": "Eavesdropping like a bat: Towards fusing active and passive sonar for a case study in simultaneous localization and mapping"
+           },
+           {
+            "competency_id": "c4",
+            "record_id": "scopus:2-s2.0-85076490737",
+            "span": "Multiple-scale analysis of a novel piezoelectric energy harvester with a tunable potential function"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-99703400b9",
+          "evidence": [
+           {
+            "competency_id": "c5",
+            "record_id": "scopus:2-s2.0-85019548074",
+            "span": "Outcome measures for clinical trials in down syndrome"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-0d24bc94c9",
+         "F-2c7b9e7993",
+         "F-8d7357daa2",
+         "F-99703400b9"
+        ],
+        "passed": true,
+        "reasons": []
+       },
+       {
+        "label": "draft-b",
+        "team": [
+         "F-0d24bc94c9",
+         "F-2c7b9e7993",
+         "F-8d7357daa2",
+         "F-99703400b9"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0
+   },
+   {
+    "number": "eval:neg-1",
+    "kind": "negative",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-00c4e6b59a",
+     "F-0d24bc94c9",
+     "F-32498bf87c"
+    ],
+    "leader": "F-0d24bc94c9",
+    "funded": [],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "greedy",
+       "draft-b": "optimizer"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-00c4e6b59a",
+          "evidence": []
+         },
+         {
+          "faculty_id": "F-0d24bc94c9",
+          "evidence": []
+         },
+         {
+          "faculty_id": "F-32498bf87c",
+          "evidence": []
+         }
+        ]
+       },
+       "draft-b": {
+        "members": [
+         {
+          "faculty_id": "F-00c4e6b59a",
+          "evidence": [
+           {
+            "competency_id": "c2",
+            "record_id": "scopus:2-s2.0-105001091407",
+            "span": "The Ashley and Patterson (1986) test for serial independence in daily stock returns, revisited"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-0d24bc94c9",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "nsf:2419504",
+            "span": "NSFGEO-NERC Collaborative Research: Paleogeodesy at The Alaska-Aleutian Subduction Zone -- Reconstructing Earthquake Deformation and Rupture Boundaries in Time and Space"
+           },
+           {
+            "competency_id": "c3",
+            "record_id": "nsf:2419504",
+            "span": "Despite the AASZ experiencing a series of significant earthquakes in the 20th century, this is only a brief observational window, and the documented events may not represent the full potential of the subduction zone in the future."
+           },
+           {
+            "competency_id": "c6",
+            "record_id": "scopus:2-s2.0-85107052443",
+            "span": "Pacific Northwest;"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-32498bf87c",
+          "evidence": [
+           {
+            "competency_id": "c3",
+            "record_id": "scopus:2-s2.0-85206935154",
+            "span": "Preliminary Observations of the 5 April 2024 Mw 4.8 New Jersey Earthquake"
+           },
+           {
+            "competency_id": "c4",
+            "record_id": "scopus:2-s2.0-85216069481",
+            "span": "Comment on \u201cThe 1886 Charleston, South Carolina, Earthquake: Relic Railroad Offset Reveals Rupture\u201d by Roger Bilham and Susan E."
+           },
+           {
+            "competency_id": "c5",
+            "record_id": "scopus:2-s2.0-85111984616",
+            "span": "A response spectral ratio model to account for amplification and attenuation effects in the atlantic and gulf coastal plain"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-00c4e6b59a",
+         "F-0d24bc94c9",
+         "F-32498bf87c"
+        ],
+        "passed": true,
+        "reasons": []
+       },
+       {
+        "label": "draft-b",
+        "team": [
+         "F-00c4e6b59a",
+         "F-0d24bc94c9",
+         "F-32498bf87c"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0
+   },
+   {
+    "number": "eval:neg-2",
+    "kind": "negative",
+    "status": "complete",
+    "abstained": false,
+    "team": [
+     "F-2c7b9e7993",
+     "F-3177b5b113",
+     "F-96b49f75dc"
+    ],
+    "leader": "F-3177b5b113",
+    "funded": [],
+    "cost_usd": 0.0,
+    "rounds": [
+     {
+      "round": 1,
+      "label_map": {
+       "draft-a": "greedy",
+       "draft-b": "optimizer"
+      },
+      "drafts": {
+       "draft-a": {
+        "members": [
+         {
+          "faculty_id": "F-2c7b9e7993",
+          "evidence": []
+         },
+         {
+          "faculty_id": "F-3177b5b113",
+          "evidence": []
+         },
+         {
+          "faculty_id": "F-96b49f75dc",
+          "evidence": []
+         }
+        ]
+       },
+       "draft-b": {
+        "members": [
+         {
+          "faculty_id": "F-2c7b9e7993",
+          "evidence": [
+           {
+            "competency_id": "c2",
+            "record_id": "scopus:2-s2.0-84975247115",
+            "span": "Thermal-Mechanical Fatigue Prediction of Aluminum Cylinder Head with Integrated Exhaust Manifold of a Turbo Charged Gasoline Engine"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-3177b5b113",
+          "evidence": [
+           {
+            "competency_id": "c3",
+            "record_id": "scopus:2-s2.0-84973879785",
+            "span": "Reconciling laboratory and observational models of mantle rheology in geodynamic modelling"
+           }
+          ]
+         },
+         {
+          "faculty_id": "F-96b49f75dc",
+          "evidence": [
+           {
+            "competency_id": "c1",
+            "record_id": "scopus:2-s2.0-84938293268",
+            "span": "Fracture failure in crack interaction of asphalt binder by using a phase field approach"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "results": [
+       {
+        "label": "draft-a",
+        "team": [
+         "F-2c7b9e7993",
+         "F-3177b5b113",
+         "F-96b49f75dc"
+        ],
+        "passed": true,
+        "reasons": []
+       },
+       {
+        "label": "draft-b",
+        "team": [
+         "F-2c7b9e7993",
+         "F-3177b5b113",
+         "F-96b49f75dc"
+        ],
+        "passed": true,
+        "reasons": []
+       }
+      ],
+      "critique": null,
+      "matrix_changes": []
+     }
+    ],
+    "llm_calls": 0
+   },
+   {
+    "number": "eval:N00173-24-S-BA01",
+    "kind": "negative",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0
+   },
+   {
+    "number": "eval:W911NF26S0105",
+    "kind": "negative",
+    "status": "abstained",
+    "abstained": true,
+    "team": [],
+    "leader": null,
+    "funded": [],
+    "cost_usd": 0.0,
+    "rounds": [],
+    "llm_calls": 0
+   }
+  ]
+ }
+}

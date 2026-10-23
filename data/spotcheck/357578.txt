@@ -1,0 +1,27 @@
+grantsgov:357578  25-518  Structure and Physics of the Solid Earth
+agency=U.S. National Science Foundation  close=Proposals accepted anytime  method=heuristic
+  ! no close date listed: Proposals accepted anytime
+  ! eligibility given only in text ('others'): verify VT is eligible
+excluded: 118 faculty ('Postdoctoral Associate' not PI-eligible by default: 92, no publication/award evidence in database: 26)
+ 1. Zhou, Ying                   Geosciences            fit=63.2  sim=0.590
+      Closest evidence: "Constraining Mantle Anelasticity Using S wave Amplitudes" (funded award, 2025); "Transient variation in seismic wave speed points to fast fluid movement in the Earth's outer core" (publication, 2022). Overlapping topics: earth, core. Score is embedding similarity only (no LLM review).
+ 2. Stamps, D S.                 Geosciences            fit=60.3  sim=0.581
+      Closest evidence: "Collaborative Research: Advances in African Crust and Upper Mantle Dynamics from Seismology, Geodesy, and Geodynamics" (funded award, 2025); "Effects of using the consistent boundary flux method on dynamic topography estimates" (publication, 2024). Overlapping topics: crust. Score is embedding similarity only (no LLM review).
+ 3. Bodnar, Robert J.            Geosciences            fit=58.4  sim=0.575
+      Closest evidence: "The Role of Chemistry in Fracture Pattern Development and Opportunities to Advance Interpretations of Geological Materials" (publication, 2019); "Collaborative Research: An Experimental and Analytical Investigation  of the Parameters That Influence Measured CO2  in Plagioclase-Hosted Melt Inclusions in MORB" (funded award, 2016). Overlapping topics: advance, earth. Score is embedding similarity only (no LLM review).
+ 4. King, Scott D.               Geosciences            fit=56.9  sim=0.571
+      Closest evidence: "Subduction dynamics: From mantle flow to mega disasters" (publication, 2015); "Collaborative Research:   Mantle Dynamics, Lithospheric Structure, and Topographic Evolution of the Southeastern US Continental Margin" (funded award, 2013). Overlapping topics: structure. Score is embedding similarity only (no LLM review).
+ 5. Xiao, Shuhai                 Geosciences            fit=54.0  sim=0.562
+      Closest evidence: "Precambrian Earth: Co-evolution of life and geodynamics" (publication, 2024); "Collaborative Research: Co-evolution of Earth and life across the Proterozoic-Phanerozoic transition: Integrated perspectives from outcrop and drill core" (funded award, 2020). Overlapping topics: earth, core. Score is embedding similarity only (no LLM review).
+ 6. Bemis, Sean                  Geosciences            fit=52.4  sim=0.557
+      Closest evidence: "Creating a Critical Zone: Feedbacks Between Bedrock Geology, Water Retention, and Vegetation on an Exposed Bedrock Surface, Panola Mountain, Georgia, USA" (publication, 2026); "Collaborative Research: Filling in the Central Himalayan Seismic Gap: A Structural, Neotectonic, and Paleoseismic Investigation of the Western Nepal Fault System" (funded award, 2018). Overlapping topics: structural, geology. Score is embedding similarity only (no LLM review).
+ 7. Holbrook, Steven             Geosciences            fit=52.0  sim=0.556
+      Closest evidence: "Low Vp/Vs Values as an Indicator for Fractures in the Critical Zone" (publication, 2024); "Geostatistical Rock Physics Inversion for Predicting the Spatial Distribution of Porosity and Saturation in the Critical Zone" (publication, 2022). Overlapping topics: physics, spatial. Score is embedding similarity only (no LLM review).
+ 8. Dura, Cristina               Geosciences            fit=51.5  sim=0.554
+      Closest evidence: "NSFGEO-NERC Collaborative Research: Paleogeodesy at The Alaska-Aleutian Subduction Zone -- Reconstructing Earthquake Deformation and Rupture Boundaries in Time and Space" (funded award, 2024); "Toward an integrative geological and geophysical view of cascadia subduction zone earthquakes" (publication, 2021). Overlapping topics: earthquakes. Score is embedding similarity only (no LLM review).
+ 9. Rudi, Johann                 Mathematics            fit=49.6  sim=0.549
+      Closest evidence: "Collaborative Research: Bridging short and long time scales in global plate tectonics through solver adaptivity" (funded award, 2024); "Simultaneous inference of plate boundary stresses and mantle rheology using adjoints: Large-scale 2-D models" (publication, 2022). Overlapping topics: tectonics, through, scales, earth. Score is embedding similarity only (no LLM review).
+10. Shirzaei, Manoochehr         Geosciences            fit=47.3  sim=0.542
+      Closest evidence: "Collaborative Research: Evaluating fault creep in California using geodetic and seismic observations" (funded award, 2020); "Seasonal and Long-Term Groundwater Unloading in the Central Valley Modifies Crustal Stress" (publication, 2020). Overlapping topics: structural, over. Score is embedding similarity only (no LLM review).
+
+CSV: /mnt/d/School/ADSAI/agentic_midterm/data/matches/grantsgov_357578.csv   run_id: 584c02a8ccaf

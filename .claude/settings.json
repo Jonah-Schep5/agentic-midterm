@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(tests/**)",
+      "Write(tests/**)",
+      "Edit(src/vtgrants/teams/plants.py)",
+      "Write(src/vtgrants/teams/plants.py)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/run_tests.py\"",
+            "timeout": 900
+          }
+        ]
+      }
+    ]
+  }
+}
