@@ -30,6 +30,21 @@ def test_removal_phrasings():
         assert _rev(msg) is None, msg                     # questions about a change are not requests for one
 
 
+def test_add_requests_by_list_first_name_and_count():
+    oi = {"pool": [GEL, SCHAB, LEMAN], "cover": {GEL: ["c1"], SCHAB: ["c1"], LEMAN: ["c1", "c2"]},
+          "scores": {GEL: 9, SCHAB: 5, LEMAN: 1}}
+    b = {**BUILD, "result": {**BUILD["result"], "team_ids": [GEL]}, "run_log": {
+        "optimizer_input": oi, "retrieval": {"pool": oi["pool"]}}}
+    rev = lambda msg: parse_revision(msg, FAC, {GEL}, b, None)
+    assert rev("add all these people to the team: Hong, Yili\nLeman, Scott C.") == {"remove": [], "add": [HONG, LEMAN]}
+    assert rev("add Scott to the team") == {"remove": [], "add": [LEMAN]}       # first name, unique in the pool
+    assert rev("I want Leman on the team") == {"remove": [], "add": [LEMAN]}
+    for msg in ["Add 2 of the next best faculty", "Add two more people", "Make it a team of at least 3"]:
+        assert rev(msg) == {"remove": [], "add": [LEMAN, SCHAB]}, msg           # coverage first, then score
+    short = rev("Add 3 of the next best faculty")
+    assert short["add"] == [LEMAN, SCHAB] and "only 2 other pool candidates" in short["note"]
+
+
 def test_roles_and_pronouns_resolve_against_the_team_and_thread():
     assert _rev("Remove the co-PI") == {"remove": [HONG], "add": []}
     assert _rev("Remove the leader") == {"remove": [GEL], "add": []}

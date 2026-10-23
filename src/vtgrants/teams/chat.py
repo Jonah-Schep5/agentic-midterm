@@ -17,11 +17,18 @@ CHAT_VERSION = "chat-v4"
 HISTORY_TURNS = 6
 EXCLUSION_EXAMPLES = 5
 
-REPLACE_RE = re.compile(r"\b(?:replace|swap)\s+(?P<a>.+?)\s+(?:with|for)\s+(?P<b>.+)", re.I)
+# re.S: a pasted list of names spans several lines
+REPLACE_RE = re.compile(r"\b(?:replace|swap)\s+(?P<a>.+?)\s+(?:with|for)\s+(?P<b>.+)", re.I | re.S)
 REMOVE_RE = re.compile(r"\b(?:remove|drop|exclude|take out|kick out|leave out|leave off|get rid of|swap out|replace|"
-                       r"without)\s+(?P<a>.+?)(?:\s+from the team)?[.?!]*$", re.I)
-NOT_ON_RE = re.compile(r"(?P<a>.+?)\s+(?:should not|shouldn't|must not|cannot|can't)\s+be\s+on\s+the\s+team", re.I)
-ADD_RE = re.compile(r"\b(?:add|include|put)\s+(?P<b>.+?)(?:\s+(?:to|on|onto) the team)?[.?!]*$", re.I)
+                       r"without)\s+(?P<a>.+?)(?:\s+from the team)?[.?!]*$", re.I | re.S)
+NOT_ON_RE = re.compile(r"(?P<a>.+?)\s+(?:should not|shouldn't|must not|cannot|can't)\s+be\s+on\s+the\s+team", re.I | re.S)
+ADD_RE = re.compile(r"\b(?:add|include|put)\s+(?P<b>.+?)(?:\s+(?:to|on|onto) the team)?[.?!]*$", re.I | re.S)
+WANT_ON_RE = re.compile(r"\b(?:want|need|like)\s+(?P<b>.+?)\s+(?:on|in|to join)\s+the\s+team", re.I | re.S)
+NUM = r"\d+|one|two|three|four|five|six|seven|eight|nine|ten"
+ADD_COUNT_RE = re.compile(rf"\b(?:add|include)\s+(?:(?:an)?other\s+|the\s+)?(?P<n>{NUM})\b", re.I)
+TEAM_SIZE_RE = re.compile(rf"\bteam\s+of\s+(?:at\s+least\s+)?(?P<n>{NUM})\b|\b(?:at\s+least\s+)?(?P<m>{NUM})\s+"
+                          r"(?:people|members|person team|member team)\b", re.I)
+WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten".split())}
 NEW_TEAM_RE = re.compile(r"\b(?:new|different|another|alternative|fresh)\s+(?:team|set of people|group|people|members)\b|"
                          r"\bcompletely different\b", re.I)
 KEEP_RE = re.compile(r"\b(?:keep(?:ing)?|except(?: for)?|but not)\s+(?P<k>.+)", re.I)
@@ -44,6 +51,47 @@ def resolve_people(text: str, faculty: dict[str, str]) -> list[str]:
             if len(same) == 1 or (first.strip() and f" {_norm(first).split()[0]} " in t):
                 ids.append(fid)
     return sorted(set(ids))
+
+
+def _num(s: str) -> int:
+    return int(s) if s.isdigit() else WORDS[s.lower()]
+
+
+def _ranked_outsiders(build: dict | None, team: set[str]) -> list[str]:
+    """Pool candidates off the team with verified evidence, strongest first (the "who else" order)."""
+    oi = ((build or {}).get("run_log") or {}).get("optimizer_input", {})
+    cover = oi.get("cover", {})
+    return sorted((f for f in oi.get("pool", []) if f not in team and cover.get(f)),
+                  key=lambda f: (-len(cover[f]), -_value(oi, f), f))
+
+
+def _first_names(text: str, faculty: dict[str, str], build: dict | None) -> list[str]:
+    """"Add Andreas": a first name alone, when exactly one candidate in this build's pool has it."""
+    pool = ((build or {}).get("run_log") or {}).get("retrieval", {}).get("pool", [])
+    t = f" {_norm(text)} "
+    hits: dict[str, list[str]] = {}
+    for fid in pool:
+        first = _norm(faculty.get(fid, "").partition(",")[2]).split()
+        if first and len(first[0]) > 2:
+            hits.setdefault(first[0], []).append(fid)
+    return sorted(ids[0] for name, ids in hits.items() if len(ids) == 1 and f" {name} " in t)
+
+
+def _count_add(msg: str, build: dict | None, team: set[str]) -> dict | None:
+    """"Add 3 of the next best faculty" / "make it a team of at least 4": the strongest outsiders,
+    with a note when the pool has fewer candidates with verified evidence than were asked for."""
+    m, s = ADD_COUNT_RE.search(msg), TEAM_SIZE_RE.search(msg)
+    if not (m or s):
+        return None
+    n = max(_num(m.group("n")) if m else 0, _num(s.group("n") or s.group("m")) - len(team) if s else 0)
+    picked = _ranked_outsiders(build, team)[:n] if n > 0 else []
+    if not picked:
+        return None
+    rev = {"remove": [], "add": picked}
+    if len(picked) < n:
+        rev["note"] = (f"You asked for {n}, but only {len(picked)} other pool candidate"
+                       f"{'s have' if len(picked) != 1 else ' has'} verified evidence for a required competency.")
+    return rev
 
 
 def _last_person(history: list[dict] | None, faculty: dict[str, str]) -> list[str]:
@@ -90,9 +138,16 @@ def parse_revision(msg: str, faculty: dict[str, str], team: set[str], build: dic
     m = REMOVE_RE.search(msg) or NOT_ON_RE.search(msg)
     if m:
         return {"remove": [f for f in refs(m.group("a")) if f in team], "add": []}
-    m = ADD_RE.search(msg)
+    m = ADD_RE.search(msg) or WANT_ON_RE.search(msg)
     if m:
-        return {"remove": [], "add": [f for f in resolve_people(m.group("b"), faculty) if f not in team]}
+        named = resolve_people(m.group("b"), faculty) or _first_names(m.group("b"), faculty, build)
+        if not [f for f in named if f not in team]:
+            grown = _count_add(msg, build, team)
+            if grown:
+                return grown
+        return {"remove": [], "add": [f for f in named if f not in team]}
+    if re.search(r"\b(?:make|want|need|expand|grow|bigger|larger|should be)\b", msg, re.I):
+        return _count_add(msg, build, team)
     return None
 
 
@@ -200,7 +255,8 @@ The record has the team, the selection rule, and the other candidates in the poo
 score and evidence, and may be followed by the conversation so far (use it to resolve "that", "her", "the other one").
 If the record does not contain the answer, say so. Name competencies by name, not by id. Cite claims by their index.
 Do not invent numbers. Refer to people by name; do not guess anyone's pronouns. You cannot change the team
-yourself; the user changes it by writing e.g. "Remove X", "Replace X with Y" or "Make a new team".
+yourself; the user changes it by writing e.g. "Add X", "Add 2 more people", "Remove X", "Replace X with Y" or
+"Make a new team".
 Return {"answer": str, "cited_claims": [int]}."""
 
 
@@ -236,7 +292,8 @@ def answer(build: dict, q: str, faculty: dict[str, str], llm: LLM | None, histor
         return {"answer": None, "revision": rev}
     if rev is not None and res.get("team"):  # a change was asked for, but of whom is unclear
         return {"answer": f"I couldn't tell who you mean. The team is {_team_line(res)}. Name the person, e.g. "
-                          f"\"Remove {res['team'][0]['name'].partition(',')[0]}\" or \"Replace A with B\".",
+                          f"\"Remove {res['team'][0]['name'].partition(',')[0]}\", \"Add <last name>\", "
+                          f"\"Add 2 more people\" or \"Replace A with B\".",
                 "revision": None, "source": "revision parser"}
     base = deterministic_answer(build, q, faculty, history)
     if llm is None or not llm.available or res.get("abstained"):

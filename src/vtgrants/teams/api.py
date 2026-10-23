@@ -211,7 +211,7 @@ def create_app(orch: Orchestrator | None = None) -> FastAPI:
             out["answer"] = ((f"Building a new team without {names(rev['remove'])}" if rev.get("new_team") else
                               f"Re-running team selection with {names(rev['remove'])} removed and "
                               f"{names(rev['add'])} added")
-                             + f"; {held}. New build: {nid}.")
+                             + f"; {held}. New build: {nid}." + (f" {rev['note']}" if rev.get("note") else ""))
             out["new_build_id"] = nid
         history.append({"role": "assistant", "content": out["answer"], "new_build_id": out.get("new_build_id")})
         orch._save(con, build_id, chat=history)
